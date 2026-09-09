@@ -1,0 +1,7 @@
+project_doc_max_bytes = 131072
+
+[sandbox_workspace_write]
+writable_roots = [
+  "/Users/areksobczyk/Desktop/WORK",
+  "/Users/areksobczyk/Library/Mobile Documents/iCloud~md~obsidian/Documents/Super Brain",
+]

@@ -1,5 +1,7 @@
 # Portfolio Arka Sobczyka (Astro)
 
+`CLAUDE.md` i `AGENTS.md` są bliźniakami. Po edycji któregokolwiek skopiuj cały zaktualizowany plik do drugiego.
+
 Instrukcja projektu dla agenta. Czytaj na starcie sesji nad tym kodem.
 
 ## Cel
@@ -60,7 +62,7 @@ cd portfolio-astro && npm run dev -- --host
 - Na telefonie (ta sama WiFi): `http://<IP-maca>:4321/` (IP: `ipconfig getifaddr en0`)
 - Astro ma HMR : zmiany wchodzą bez bumpowania `?v=N` (to było w starym czystym HTML, tu NIE potrzeba).
 
-**Pułapka HMR:** czasem dev server zacina się na scoped CSS i serwuje starą wersję ("nie widać zmiany"). Wtedy zrestartuj: ubij proces (`pkill -f "astro dev"`), odpal ponownie. Build (`npm run build`) zawsze odzwierciedla aktualny plik.
+**Pułapka HMR:** czasem dev server zacina się na scoped CSS i serwuje starą wersję ("nie widać zmiany"). Nie ubijaj procesu. Sprawdź build i poproś Arka o restart serwera w jego Terminalu tylko wtedy, gdy serwer faktycznie podaje stary kod.
 
 iOS Safari mocno cache'uje : na telefonie testuj w karcie prywatnej.
 

@@ -1,0 +1,40 @@
+{
+  "description": "Strażniki systemu WORK dla Codex.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/areksobczyk/Desktop/WORK/hooks/limit-dlugosci.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/areksobczyk/Desktop/WORK/hooks/bash-guard.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/areksobczyk/Desktop/WORK/hooks/astro-po-edycji.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
