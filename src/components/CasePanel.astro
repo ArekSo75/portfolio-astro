@@ -1,13 +1,4 @@
 ---
-// Panel case study: grupa obrazków na kolorowym tle (bg).
-// Tło pełnej szerokości; obrazki węższe (width), wyśrodkowane, 80px między nimi;
-// 200px od góry i dołu do krawędzi tła. Poprzedza go zwykły <img> (np. v04) —
-// tło styka się z nim na 0px (brak marginesu).
-// width = szerokość obrazka na desktopie (domyślnie 80%); widthMobile = inna szerokość
-// na mobile (domyślnie = width). Przez zmienne CSS, żeby dało się nadpisać na telefonie.
-// padY = padding góra/dół apli (domyślnie 200 desktop / 96 mobile). padY:0 = tło tylko po bokach.
-// padYMobile = osobny padding góra/dół na mobile (gdy obrazek jest 100% i tło widać tylko górą/dołem).
-// gap = odstęp między obrazkami w panelu (domyślnie 80 desktop / 32 mobile). gap:0 = stykają się.
 const { bg, width, widthMobile, padY, padYMobile, gap, images, base, alt } = Astro.props;
 const w = width || '80%';
 const imgStyle = `--pw:${w};--pw-m:${widthMobile || w}`;

@@ -1,10 +1,7 @@
 ---
-// Pojedynczy kafel pracy. Dane przychodzą z src/data/work.js.
-// Trzy warianty: link wewnętrzny (<a href>), zewnętrzny (<a target=_blank>), nieklikalny (<div>).
 const { item } = Astro.props;
 const { title, desc, role, year, href, external, badge, wide, media } = item;
 
-// styl pudełka .tile-media: tło zdjęciowe LUB kolor + opcjonalne --ar / --overlay
 const mediaStyles = [];
 if (media.cover) mediaStyles.push(`background-image:url('/assets/${media.cover}')`);
 if (media.bgColor) mediaStyles.push(`background-color:${media.bgColor}`);
@@ -12,7 +9,6 @@ if (media.ar) mediaStyles.push(`--ar: ${media.ar}`);
 if (media.overlay != null) mediaStyles.push(`--overlay: ${media.overlay}`);
 const mediaStyle = mediaStyles.join('; ');
 
-// styl obiektu .shot: szerokość per kafel
 const shotStyle = media.shotW ? `--shot-w: ${media.shotW}` : undefined;
 
 const tileClass = wide ? 'tile tile-wide' : 'tile';

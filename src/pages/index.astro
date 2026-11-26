@@ -1,5 +1,4 @@
 ---
-// Strona główna: hero + sekcja "Selected work" (siatka kafelków z danych).
 import Layout from '../layouts/Layout.astro';
 import Tile from '../components/Tile.astro';
 import { work } from '../data/work.js';
@@ -9,7 +8,6 @@ import { work } from '../data/work.js';
   title="Arek Sobczyk, AI-native Product Designer"
   description="AI-native Product Designer with 20+ years of experience. I design directly in code and deliver working, clickable products instead of mockups."
 >
-  <!-- TOP ZONE: hero ~80vh -->
   <div class="topzone">
     <section class="hero">
       <div class="hero-media">
@@ -25,9 +23,8 @@ import { work } from '../data/work.js';
         <a href="mailto:hello@areksobczyk.com" class="send">Send me a message</a>
       </div>
     </section>
-  </div><!-- /topzone -->
+  </div>
 
-  <!-- SELECTED WORK -->
   <section id="work" class="work">
     <div class="section-head reveal t-body-20">
       <h2 class="t-body-20">Selected work</h2>

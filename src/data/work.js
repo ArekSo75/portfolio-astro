@@ -1,21 +1,3 @@
-// Lista prac na stronie głównej (sekcja "Selected work").
-// Dodanie nowej pracy = jeden wpis tutaj, nie kopiowanie HTML.
-//
-// Pola kafelka:
-//   title, desc, role, year  — teksty pod miniaturą
-//   href                      — dokąd prowadzi kafelek:
-//                                 wewnętrzny (np. "/case-study-ania-kruk") | zewnętrzny (https://...) | brak (kafel nieklikalny)
-//   external: true            — link zewnętrzny (otwiera w nowej karcie, rel noopener)
-//   badge                     — tekst w kółku pod kursorem ("See Case" / "View on Behance" / "Soon...")
-//   wide: true                — kafel na pełną szerokość siatki
-//   media:
-//     cover                   — plik tła (background-image), ścieżka od /assets/, np. "work/ania-kruk/cover.webp"
-//     bgColor                 — zamiast tła zdjęciowego, jednolity kolor             (np. "#fb4a36")
-//     shot                    — obiekt na wierzchu (img), np. "work/ania-kruk/ui.webp"
-//     ar                      — proporcje pudełka (np. "1 / 1"); brak = domyślne z CSS
-//     shotW                   — szerokość obiektu (np. "90%"); brak = 100%
-//     overlay                 — czarna apla 0–1 między tłem a obiektem; brak = 0
-
 export const work = [
   {
     title: 'Ania Kruk',

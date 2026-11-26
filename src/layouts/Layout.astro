@@ -1,6 +1,4 @@
 ---
-// Wspólny szkielet każdej strony: head (fonty, CSS), nav, stopka, menu mobilne, skrypt animacji.
-// Treść strony wchodzi przez <slot/> (między nawigacją a stopką).
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import MobileMenu from '../components/MobileMenu.astro';
@@ -12,12 +10,9 @@ const {
   image = '/assets/site/ArekSobczyk.png',
 } = Astro.props;
 
-// Absolutne URL-e pod Open Graph (LinkedIn/Facebook wymagają pełnego adresu).
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
-// PostHog (analityka). Kod trzymamy w zmiennej i wstawiamy przez set:html,
-// bo w <script is:inline> nie wolno owijać go w {`...`} (Astro zostawiłoby backticki dosłownie).
 const posthogSnippet = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https://eu.i.posthog.com',defaults:'2025-05-24',persistence:'memory'});`;
 ---
@@ -27,14 +22,11 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- klasa .js przed pierwszym malowaniem: CSS chowa headline tylko gdy animacje wystartują
-         (fix błysku surowego tekstu zanim main.js potnie go na maski; bez JS tekst normalnie widoczny) -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph (LinkedIn, Facebook) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arek Sobczyk" />
     <meta property="og:title" content={title} />
@@ -45,13 +37,11 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Arek Sobczyk – AI-native Product Designer" />
 
-    <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- favicon: czarny monogram na jasnym tabie, biały na ciemnym -->
     <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,10 +51,6 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
       rel="stylesheet"
     />
 
-    <!-- PostHog (analityka, serwer EU). Tylko na produkcji: dev/localhost nie zaśmieca statystyk.
-         persistence 'memory' = tryb cookieless (zero cookies, bez banera zgód);
-         każda wizyta liczona jako nowa sesja, bez profilowania powracających.
-         Kod przez set:html z frontmatter (patrz posthogSnippet) — w is:inline nie wolno {`...`}. -->
     {import.meta.env.PROD && <script is:inline set:html={posthogSnippet} />}
   </head>
   <body>

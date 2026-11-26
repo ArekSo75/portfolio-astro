@@ -14,7 +14,7 @@ Lekki, statyczny serwis portfolio na własnej domenie `areksobczyk.com` (darmowy
 - ⬜ Blog
 
 ## Jak dodać case study
-1. Skopiuj `src/data/cases/ania-kruk.js` jako `src/data/cases/<slug>.js`, wypełnij treścią (komentarze w pliku tłumaczą każde pole).
+1. Skopiuj `src/data/cases/ania-kruk.js` jako `src/data/cases/<slug>.js`, wypełnij treścią (pola opisuje `DESIGN.md`, sekcja 8).
 2. Dopisz import + wpis w `src/data/cases/index.js`.
 3. Wrzuć obrazki do `public/assets/work/<slug>/case/` (+ `cover.webp`/`ui.webp` dla składaka i kafelka HP).
 4. W `src/data/work.js` ustaw `href: '/case-study/<slug>'` na kafelku.
@@ -72,6 +72,7 @@ iOS Safari mocno cache'uje : na telefonie testuj w karcie prywatnej.
 - Mierz konkretne wartości (font-size, letter-spacing, odstępy), nie "na oko".
 
 ## Zasady pracy z Arkiem
+- **Zero komentarzy w kodzie** (decyzja Arka 26.11.2026, strona jest publiczna). Opis pól i reguł: `DESIGN.md`. Powód decyzji: `super-brain/3-Projects/portfolio/decisions/`. Commit i push z nowym komentarzem zatrzymuje hook.
 - Arek jest nietechniczny. Tłumacz po ludzku, bez żargonu. Krótko, listy.
 - Bez em-dash ("—") w odpowiedziach (reguła z głównego systemu).
 - **Arek mówi co zmienić, Ty zmieniasz.** Bez własnych analiz/audytów/porównań bez wyraźnej prośby.

@@ -1,7 +1,3 @@
-// Treść case study: K2 Bank.
-// Źródło treści (tekst + lista obrazków). Układ/CSS robi szablon
-// src/pages/case-study/[slug].astro. Opis pól: patrz ania-kruk.js.
-
 export const k2Bank = {
   slug: 'k2-bank',
   title: 'K2 Bank',

@@ -146,3 +146,72 @@ Jeden obraz, `max-width 800px`, w kolumnie treści.
 - ❌ Nie kadruj obrazków projektów (naturalne proporcje).
 - ❌ Nie dawaj treści sekcji do prawej krawędzi (margines 147px).
 - ❌ Nie mieszaj bibliotek animacji (Motion + natywny IO + CSS transitions, każde ma swoją rolę).
+
+---
+
+## 8. Pola danych i propsy komponentów
+
+W kodzie nie ma komentarzy (decyzja Arka 26.11.2026). Opis pól, który wcześniej siedział w plikach, jest tutaj.
+
+### Kafel pracy na HP (`src/data/work.js`)
+Nowa praca = jeden wpis w tablicy, bez kopiowania HTML.
+- `title`, `desc`, `role`, `year`: teksty pod miniaturą.
+- `href`: dokąd prowadzi kafel. Wewnętrzny (`/case-study/<slug>`), zewnętrzny (`https://...`) albo brak (kafel nieklikalny).
+- `external: true`: link zewnętrzny, otwiera nową kartę (`rel noopener`).
+- `badge`: tekst w kółku pod kursorem („See Case”, „View on Behance”, „Soon...”).
+- `wide: true`: kafel na pełną szerokość siatki.
+- `media.cover`: plik tła, ścieżka od `/assets/` (np. `work/ania-kruk/cover.webp`).
+- `media.bgColor`: jednolity kolor zamiast tła zdjęciowego (np. `#fb4a36`).
+- `media.shot`: obiekt na wierzchu (np. `work/ania-kruk/ui.webp`).
+- `media.ar`: proporcje pudełka (np. `1 / 1`). Brak = domyślne z CSS.
+- `media.shotW`: szerokość obiektu (np. `90%`). Brak = 100%.
+- `media.overlay`: czarna apla 0 do 1 między tłem a obiektem. Brak = 0.
+
+`Tile.astro` ma trzy warianty: link wewnętrzny (`<a href>`), zewnętrzny (`<a target=_blank>`), nieklikalny (`<div>`).
+
+### Case study (`src/data/cases/<slug>.js`)
+Plik trzyma samą treść (tekst i lista obrazków). Układ robi szablon `src/pages/case-study/[slug].astro`. Nowy case: skopiuj `ania-kruk.js`, dopisz import i wpis w `src/data/cases/index.js`.
+
+- `slug`: część adresu `/case-study/<slug>`. Musi pasować do folderu `/assets/work/<slug>/`.
+- `title`: nazwa projektu (tytuł karty i alt obrazków).
+- `description`: tekst do `<meta description>`.
+- `hero.title`: nagłówek jako lista linii `{ text, mute? }`. `mute: true` = szary fragment. Linie łamane `<br>`, animacja maski (`main.js`) obsługuje szary fragment i `<br>`.
+- `hero.intro`: duży opis (40px) na dole hero. `hero.introWidth`: własna max szerokość (domyślnie 620px). `hero.introNoWrap`: intro w jednej linii na desktopie.
+- `hero.role`, `hero.year`: rola i rok (nawias dokłada szablon). Na mobile ukryte, bo są w faktach Introduction.
+- `hero.cover`: plik hero z `/assets/work/<slug>/case/`.
+- `hero.coverBg`: kolor tła pod obrazkiem hero. Obrazek wtedy wyśrodkowany: `coverWidth` (domyślnie 80%), `coverMaxWidth` (górny limit).
+- `sections[]`: sekcje renderowane komponentem Section (`line=false`, `reveal=false`). Tekst sekcji opisuje obrazek, który leży POD nią.
+  - `label`: śródtytuł sekcji (eyebrow).
+  - `text[]`: akapity (szare). Pomiń, gdy sekcja ma `blocks`. `<strong>` w tekście = czarny kolor, waga bez zmian.
+  - `blocks[]`: podbloki z czarnym śródtytułem `{ head, text }` (np. Project overview).
+  - `leads[]`: akapit ciągły „Tytuł (czarny). Opis (szary)”. Kropkę po tytule dokłada szablon.
+  - `facts[]`: blok faktów `[etykieta, wartość]` (Introduction).
+  - `team[]`: blok „Team:”, etykieta w osobnej linii, nazwiska pod spodem (Introduction).
+  - `video`: ID filmu YouTube (np. `kPh6M4VOw6g`). Embed 16:9 na pełną szerokość w slocie `fig`.
+  - `figLg`: duży odstęp tekst do obrazka (200 desktop, 96 mobile) zamiast 48 (Introduction).
+  - `band`: figura = składak na pełną szerokość (tło `cover.webp` + apla + obiekt `ui.webp`).
+  - `last`: ostatnia sekcja, bez dolnego odstępu 200. Ostatnia sekcja bez obrazka dostaje 80px do poprzedniego obrazka.
+  - `figures[]`: obrazki pod tekstem, pliki z `/assets/work/<slug>/case/`:
+    - `"nazwa.webp"`: pełna szerokość, 16px odstępu.
+    - `{ src, join: true }`: sklejony z figurą nad nim (0px). Konwencja nazw `nr_litera_numer` (np. `04_a_1/2/3`) = jeden ciąg bez przerw.
+    - `{ src, width: "80%", widthMobile: "95%" }`: węższy obrazek, wyśrodkowany. `widthMobile` opcjonalne.
+    - `{ src, bleed: true }`: na całą szerokość okna (poza marginesy), bez zaokrągleń.
+    - `{ panel: "#EFF0ED", width: "80%", images: [...] }`: grupa obrazków na kolorowym tle (CasePanel, niżej).
+    - `{ row: ["a.webp", "b.webp"], gap, gapMobile, width, widthMobile, bg, join }`: obrazki OBOK SIEBIE, równe kolumny, na mobile też obok siebie, tylko ciaśniej. `gap` (domyślnie 32px) działa w obu osiach: między obrazkami oraz nad i pod rzędem. `gapMobile` domyślnie 8px. `bg` = apla pod KAŻDYM obrazkiem osobno, więc przerwa między nimi zostaje widoczna. Kolor dobierz do tła wypalonego w pliku, wtedy styk jest niewidoczny (Apaczka: `#F2F2F2`). `width` = szerokość obrazka na jego apli, dziedziczy się na mobile. `join` = 0px do figury nad nim.
+
+### Komponent Section (`src/components/Section.astro`)
+Sekcja tekstowa: szyna etykiety + kolumna treści, wspólna dla About i case studies. Style w `global.css` (`.section*`).
+- `label`: śródtytuł w szynie (WERSALIKI robi CSS).
+- `line` (domyślnie true): linia na górze sekcji. About: true, case study: zwykle false.
+- `last` (false): ostatnia sekcja, bez dolnego odstępu 200px.
+- `reveal` (true): animacja pojawiania na scroll. false = elementy statyczne (case study).
+- `figLg` (false): duży odstęp tekst do figury (200 desktop, 96 mobile) zamiast 48.
+- `gapLg` (false): mobile, odstęp etykieta do treści 80px zamiast 16 (About: Education).
+- `textOnly` (false): sam tekst, bez figury. Szablon case study ustawia go sam dla ostatniej sekcji bez obrazka.
+- Treść przez `<slot/>`. Opcjonalny slot `fig`: obrazki na pełną szerokość pod tekstem, 48px od tekstu, 16px między obrazkami.
+
+### Komponent CasePanel (`src/components/CasePanel.astro`)
+Grupa obrazków na kolorowym tle pełnej szerokości. Tło styka się z figurą nad nim na 0px.
+- `width`: szerokość obrazka na desktopie (domyślnie 80%). `widthMobile`: inna na mobile (domyślnie = `width`). Idą zmiennymi CSS, żeby dało się je nadpisać na telefonie.
+- `padY`: odstęp góra i dół tła (domyślnie 200 desktop, 96 mobile). `padY: 0` = tło widać tylko po bokach. `padYMobile`: osobny odstęp na mobile.
+- `gap`: odstęp między obrazkami (domyślnie 80 desktop, 32 mobile). `gap: 0` = obrazki się stykają.

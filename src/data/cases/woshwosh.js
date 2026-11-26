@@ -1,14 +1,3 @@
-// Treść case study: woshwosh.
-// Źródło treści (tekst + lista obrazków). Układ/CSS robi szablon
-// src/pages/case-study/[slug].astro. Opis pól: patrz ania-kruk.js.
-//
-// Ten case: obrazki leżą na kolorowej apli (panel), 80% desktop / 100% mobile,
-// padY:0 = tło widać tylko po bokach (bez marginesu góra/dół).
-// Kolory (podział Arka): 01, 07 → #EBEFF0; 03, 04, 05, 06, 08 → #0E4F41.
-// Hero (cover) = miniatura z HP (00.webp = kopia cover.webp) na tle #EEF3F1, 85%.
-// Bez tła, pełna szerokość: Hero.webp (w Introduction) i obrazek 02 (Process).
-// Obrazki 05 + 06 = jeden panel (bez tekstu między nimi).
-
 const LIGHT = '#EBEFF0';
 const GREEN = '#0E4F41';
 
@@ -23,11 +12,11 @@ export const woshwosh = {
       { text: 'shoe care', mute: true },
       { text: 'app', mute: true },
     ],
-    intro: 'An app for ordering professional, eco‑friendly shoe cleaning and repair',   // eco‑friendly: dywiz niełamliwy (U+2011)
-    introWidth: '760px',   // 2 linie na desktop: „...and repair" kończy linię 2
+    intro: 'An app for ordering professional, eco‑friendly shoe cleaning and repair',
+    introWidth: '760px',
     role: 'UX design, UI design',
     year: '2022',
-    cover: '00.webp',          // miniatura z HP (kopia cover.webp)
+    cover: '00.webp',
     coverBg: '#EEF3F1',
     coverWidth: '85%',
     coverMaxWidth: '1100px',
@@ -36,7 +25,7 @@ export const woshwosh = {
   sections: [
     {
       label: 'Introduction',
-      figLg: true,            // 200px odstęp od tekstu do obrazka poniżej
+      figLg: true,
       text: [
         'woshwosh is the first company in Poland to offer professional shoe cleaning and repair in the spirit of zero waste. Serving both individual and business clients, the brand is built around sustainability and extending the life of things people already own. To make ordering simple, woshwosh needed an intuitive mobile app.',
       ],
@@ -46,12 +35,11 @@ export const woshwosh = {
         ['Agency', 'Move Closer'],
         ['Date', '2022'],
       ],
-      figures: ['Hero.webp'],   // obecny hero zszedł o jedno niżej (pełna szerokość, bez tła)
+      figures: ['Hero.webp'],
     },
     {
       label: 'Key Challenges',
-      figures: [{ panel: LIGHT, width: '80%', widthMobile: '100%', padY: 0, padYMobile: 'var(--space-32)', images: ['01.webp'] }],   // 01 zeszło o jedno niżej → obrazek między Key Challenges a Process
-      // leads: akapit ciągły „Tytuł (czarny). Opis (szary)". Kropkę po tytule dokłada szablon.
+      figures: [{ panel: LIGHT, width: '80%', widthMobile: '100%', padY: 0, padYMobile: 'var(--space-32)', images: ['01.webp'] }],
       leads: [
         {
           lead: 'Logistics that run both ways',
@@ -73,7 +61,7 @@ export const woshwosh = {
         'I designed a mobile app that reduces ordering to two clear steps: pick the shoe type, then choose additional services.',
         'In the checkout, I added a dedicated shipping step tailored to woshwosh\'s ship-in, ship-back model. On the company\'s side, I designed a shoe verification step and a notification system that keeps users informed from the moment shoes are sent to the moment they come back.',
       ],
-      figures: ['02.webp'],   // bez tła, pełna szerokość
+      figures: ['02.webp'],
     },
     {
       label: 'Service Selection',
@@ -87,7 +75,7 @@ export const woshwosh = {
       text: [
         'A payment flow that folds in the extra shipping step, so it feels like part of the order, not an extra hurdle.',
       ],
-      figures: [{ panel: GREEN, width: '80%', widthMobile: '100%', padY: 0, padYMobile: 'var(--space-32)', gap: 0, images: ['05.webp', '06.webp'] }],   // mobile: 40px tylko skrajne (nad 05, pod 06); gap:0 trzyma je złączone
+      figures: [{ panel: GREEN, width: '80%', widthMobile: '100%', padY: 0, padYMobile: 'var(--space-32)', gap: 0, images: ['05.webp', '06.webp'] }],
     },
     {
       label: 'Messages',
