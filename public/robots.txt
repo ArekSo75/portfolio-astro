@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://areksobczyk.com/sitemap-index.xml
