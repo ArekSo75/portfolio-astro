@@ -192,29 +192,59 @@ if (heroShots.length > 1 && !reduceMotion) {
 
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-if (finePointer) {
+const tileMedia = document.querySelectorAll('.tile-media');
+
+if (finePointer && tileMedia.length) {
   document.body.classList.add('cursor-badge-on');
 
   const badge = document.createElement('div');
   badge.className = 'cursor-badge';
-  badge.innerHTML = '<span></span>';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.innerHTML = '<div class="cursor-badge-ball"><span></span></div>';
   document.body.appendChild(badge);
   const label = badge.querySelector('span');
 
-  const spring = { type: 'spring', stiffness: 500, damping: 60, mass: 1 };
+  let px = -1;
+  let py = -1;
+  let queued = false;
+  let tile = null;
 
-  document.querySelectorAll('.tile-media').forEach((media) => {
-    const tile = media.closest('.tile');
-    media.addEventListener('pointerenter', () => {
-      label.textContent = (tile && tile.dataset.badge) || 'See Case';
-      animate(badge, { opacity: 1 }, spring);
-    });
-    media.addEventListener('pointerleave', () => {
-      animate(badge, { opacity: 0 }, { duration: 0.15, ease: 'easeOut' });
-    });
+  const sync = () => {
+    queued = false;
+    const el = px < 0 ? null : document.elementFromPoint(px, py);
+    const media = el ? el.closest('.tile-media') : null;
+    const next = media ? media.closest('.tile') : null;
+    if (next && next !== tile) label.textContent = next.dataset.badge || 'See Case';
+    tile = next;
+    badge.classList.toggle('is-on', !!media);
+    if (!media) badge.classList.remove('is-down');
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(sync);
+  };
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    px = e.clientX;
+    py = e.clientY;
+    badge.style.transform = `translate(${px}px, ${py}px)`;
+    queue();
+  }, { passive: true });
+  addEventListener('scroll', queue, { passive: true, capture: true });
+  document.addEventListener('pointerout', (e) => {
+    if (e.relatedTarget) return;
+    px = -1;
+    queue();
   });
-
-  window.addEventListener('pointermove', (e) => {
-    badge.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    px = -1;
+    sync();
+  });
+  tileMedia.forEach((media) => {
+    media.addEventListener('pointerdown', () => badge.classList.add('is-down'));
+    media.addEventListener('pointerup', () => badge.classList.remove('is-down'));
   });
 }

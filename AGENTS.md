@@ -56,13 +56,13 @@ Dwie warstwy: **tło** (`background-image` na `.tile-media`, cover) + **obiekt**
 
 ## Jak uruchomić podgląd
 ```
-cd portfolio-astro && npm run dev -- --host
+cd portfolio-astro && npm run dev -- --host --port 3000
 ```
-- Lokalnie: `http://localhost:4321/`
-- Na telefonie (ta sama WiFi): `http://<IP-maca>:4321/` (IP: `ipconfig getifaddr en0`)
+- Lokalnie: `http://localhost:3000/` (port portfolio wg `SYSTEM.md` pkt 6; :4321 należy do mc-www)
+- Na telefonie (ta sama WiFi): `http://<IP-maca>:3000/` (IP: `ipconfig getifaddr en0`)
 - Astro ma HMR : zmiany wchodzą bez bumpowania `?v=N` (to było w starym czystym HTML, tu NIE potrzeba).
 
-**Pułapka HMR:** czasem dev server zacina się na scoped CSS i serwuje starą wersję ("nie widać zmiany"). Nie ubijaj procesu. Sprawdź build i poproś Arka o restart serwera w jego Terminalu tylko wtedy, gdy serwer faktycznie podaje stary kod.
+**Pułapka HMR:** dev server potrafił zaciąć się na scoped CSS i podawać starą wersję ("nie widać zmiany"). Od 19.12.2026 pilnuje tego wtyczka `swiezyCss` w `astro.config.mjs` (ta sama co w MC www). Gdyby wróciło: nie ubijaj procesu, sprawdź build i poproś Arka o restart serwera w jego Terminalu tylko wtedy, gdy serwer faktycznie podaje stary kod.
 
 iOS Safari mocno cache'uje : na telefonie testuj w karcie prywatnej.
 

@@ -1,3 +1,12 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2-variations"),
+       url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
 
@@ -337,8 +346,13 @@ body.menu-open .nav { z-index: 300; }
   top: 0;
   left: 0;
   z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-badge-ball {
   width: 144px;
   height: 144px;
+  margin: -72px 0 0 -72px;
   border-radius: 50%;
   background: var(--white);
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -347,9 +361,26 @@ body.menu-open .nav { z-index: 300; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  pointer-events: none;
   opacity: 0;
-  will-change: transform, opacity;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.cursor-badge.is-on .cursor-badge-ball {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1), opacity 0s;
+}
+.cursor-badge.is-on.is-down .cursor-badge-ball {
+  transform: scale(0.843);
+  transition: transform 0.1s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-badge-ball,
+  .cursor-badge.is-on .cursor-badge-ball,
+  .cursor-badge.is-on.is-down .cursor-badge-ball {
+    transform: none;
+    transition: opacity 0.15s ease-out;
+  }
 }
 .cursor-badge span {
   display: block;

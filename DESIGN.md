@@ -35,7 +35,7 @@ Layout: `--nav-h: 76px` (wysokość sticky nav, do wzoru wysokości strefy hero 
 
 ## 2. Typografia
 
-**Font:** Geist (Google Fonts), wagi 400 / 500 / 600. Domyślna **500**.
+**Font:** Geist z własnego pliku `public/fonts/Geist-Variable.woff2` (wersja zmienna, wszystkie wagi w jednym pliku, licencja OFL obok), wczytywany od razu w `<head>` (`preload`). Bez Google Fonts: nic nie idzie do Google, polskie znaki z pełnym kerningiem. Używane wagi 500 i 600. Domyślna **500**.
 
 ### Skala (desktop → mobile)
 | Element | Desktop | Mobile | line-height |
@@ -142,6 +142,7 @@ Jeden obraz, `max-width 800px`, w kolumnie treści.
 - **Scroll reveal:** natywny IntersectionObserver, klasa `.reveal`. Rzędy obrazków NIE animowane.
 - **Menu mobilne:** zamykanie to zanik 0,3 s (słowa nie znikają skokiem). Menu zamyka się samo przy szerokości powyżej 800 px (obrót telefonu). Otwarte: fokus na pierwszym linku, reszta strony wyłączona (`inert`), Esc zamyka i wraca na przycisk. Etykiety przycisku „Open menu” / „Close menu”.
 - **Bez skryptu:** stany startowe (ukryty nagłówek, maska, „Send”, `.reveal`) działają tylko pod klasą `.js` na `<html>`. Skrypt w `<head>` zdejmuje `.js`, gdy główny skrypt się nie wczyta albo nie ruszy w 2,5 s (`main.js` ustawia `js-on`). Wtedy strona pokazuje się bez animacji.
+- **Kółko pod kursorem na kafelkach HP** (`.cursor-badge`, tylko mysz): mechanika z MC www. Zewnętrzny element jedzie za kursorem, wewnętrzne kółko (`.cursor-badge-ball`, 144 px, białe) rośnie ze skali 0 do 1 w 0,35 s `cubic-bezier(0.33, 1, 0.68, 1)`, chowa się w 0,25 s, przy wciśnięciu skala 0,843 w 0,1 s. Co klatkę sprawdza, co leży pod kursorem, więc znika i pojawia się też przy przewijaniu bez ruchu myszy. Tekst z pola `badge` kafla. Przy `prefers-reduced-motion` samo pojawienie, bez skali.
 - Wszystko respektuje `prefers-reduced-motion`, także płynne przewijanie do kotwic.
 
 ---
