@@ -68,7 +68,10 @@ Jedno źródło prawdy w `global.css` (rozmiar + interlinia + tracking + waga, z
 - Bezpiecznik w resecie: `h1–h6 { font-size: inherit; font-weight: inherit; }` — nagłówki nie noszą domyślnych rozmiarów przeglądarki, typografią steruje klasa.
 
 ### Śródtytuł sekcji (rail label)
-20px, **WERSALIKI**, kolor `--black`, z kulką przed tekstem: średnica `1em` (= wysokość fontu), kolor `--black`.
+20px, **WERSALIKI**, kolor `--black`, z kulką przed tekstem: średnica `1em` (= wysokość fontu), kolor `--black`. W kodzie to `<h2>` (dla czytnika ekranu), wygląd nadaje klasa. Tytuły pod nim na About (`.sec-title`) są `<h3>`.
+
+### Łamanie nagłówków
+Tytuły sekcji About (`.sec-title`) i intro case study (`.case-intro`) mają `text-wrap: balance`: linie wyrównane, bez pojedynczego słowa na końcu. Liczba linii bez zmian. Pozostałe `h1`–`h3` mają `text-wrap: pretty` (łagodniejsze, nie rusza hero HP). `text-wrap: pretty` sam nie usuwał wdów w Chrome, stąd `balance` tam, gdzie były (szlif 19.12.2026).
 
 ---
 
@@ -118,21 +121,35 @@ Jeden obraz, `max-width 800px`, w kolumnie treści.
 - bez podkreślenia (nav, social): linia rośnie lewo→prawo na hover
 - z podkreśleniem (Send, email): sweep lewo→prawo, reverse na zjeździe
 - `.brand` (logo) celowo bez animacji
+- efekty hover tylko dla myszy (`@media (hover: hover)`), na telefonie podkreślenie nie zostaje po dotknięciu
+- fokus z klawiatury: czarna ramka 2px, 4px odstępu (`:focus-visible`), przy kliknięciu myszą jej nie ma
+- pole dotyku min. 44×44 px: hamburger i socjale (stopka, menu) mają niewidzialny obszar dotyku (`::before`), wygląd bez zmian
+- bieżąca strona w nawigacji ma `aria-current="page"`
+
+### Zdjęcia
+- Każde `<img>` dostaje atrybuty z `imgAttrs(src, sizes)` (`src/lib/image.js`): wymiary z `src/data/images.json` i wersję na telefon (1400 px szerokości) z `public/assets/mobile/` dla plików szerszych niż 1400 px. Telefon pobiera mniejszy plik, komputer oryginał.
+- Po dodaniu albo podmianie zdjęć uruchom `node scripts/images.mjs` (robi brakujące wersje i odświeża `images.json`). Bez tego zdjęcie działa, tylko bez mniejszej wersji i wymiarów.
+- Zdjęcia poniżej pierwszego ekranu: `loading="lazy" decoding="async"`. Pierwsze zdjęcie strony (hero HP, zdjęcie About, okładka case) `fetchpriority="high"`, bez lazy.
+- Okładka kafla to `<img class="tile-cover">` (object-fit cover), nie tło CSS, żeby ładowała się leniwie. Tak samo tło składaka w case (`.case-band-bg`, kadr `center 65%`).
 
 ---
 
 ## 5. Motion
 
 - **Silnik:** Motion (motion.dev), ten sam co Framer. Wspólny EASE `[0.16, 1, 0.3, 1]`.
-- **Hero, sekwencja otwierająca:** maska odkrywa obrazek od dołu → headline słowo po słowie → linki fade.
+- **Hero, sekwencja otwierająca:** maska odkrywa obrazek od dołu → headline słowo po słowie → linki fade. Maska czeka na pierwsze zdjęcie (najwyżej 1,2 s). Headline startuje po 450 ms, gdy jest maska, po 100 ms bez niej (case study, 404).
+- **Slajdy hero HP:** ruszają dopiero po wjeździe nagłówka i stoją, gdy hero jest poza ekranem albo karta w tle. Tempo bez zmian (700 ms + zanik 0,25 s).
 - **Scroll reveal:** natywny IntersectionObserver, klasa `.reveal`. Rzędy obrazków NIE animowane.
-- Wszystko respektuje `prefers-reduced-motion`.
+- **Menu mobilne:** zamykanie to zanik 0,3 s (słowa nie znikają skokiem). Menu zamyka się samo przy szerokości powyżej 800 px (obrót telefonu). Otwarte: fokus na pierwszym linku, reszta strony wyłączona (`inert`), Esc zamyka i wraca na przycisk. Etykiety przycisku „Open menu” / „Close menu”.
+- **Bez skryptu:** stany startowe (ukryty nagłówek, maska, „Send”, `.reveal`) działają tylko pod klasą `.js` na `<html>`. Skrypt w `<head>` zdejmuje `.js`, gdy główny skrypt się nie wczyta albo nie ruszy w 2,5 s (`main.js` ustawia `js-on`). Wtedy strona pokazuje się bez animacji.
+- Wszystko respektuje `prefers-reduced-motion`, także płynne przewijanie do kotwic.
 
 ---
 
 ## 6. Responsywność
 
 - Breakpoint: **800px** (`@media (max-width: 800px)`).
+- Kotwice (`.section`, `#work`) mają `scroll-margin-top: var(--nav-h)`: skok zatrzymuje się pod nawigacją, linia i etykieta sekcji widoczne.
 - Mobile: marginesy 16px, grid sekcji 1-kolumnowy, nav → hamburger + pełnoekranowe menu.
 - Skala fontów wg tabeli w sekcji 2 (55→36, 40→28, 20→20).
 
@@ -176,7 +193,7 @@ Plik trzyma samą treść (tekst i lista obrazków). Układ robi szablon `src/pa
 - `title`: nazwa projektu (tytuł karty i alt obrazków).
 - `description`: tekst do `<meta description>`.
 - `hero.title`: nagłówek jako lista linii `{ text, mute? }`. `mute: true` = szary fragment. Linie łamane `<br>`, animacja maski (`main.js`) obsługuje szary fragment i `<br>`.
-- `hero.intro`: duży opis (40px) na dole hero. `hero.introWidth`: własna max szerokość (domyślnie 620px). `hero.introNoWrap`: intro w jednej linii na desktopie.
+- `hero.intro`: duży opis (40px) na dole hero. `hero.introWidth`: własna max szerokość (domyślnie 620px). `hero.introNoWrap`: intro w jednej linii od 1200 px, węższy ekran łamie jak w innych case'ach (inaczej K2 wychodził poza ekran na 820–1199).
 - `hero.role`, `hero.year`: rola i rok (nawias dokłada szablon). Na mobile ukryte, bo są w faktach Introduction.
 - `hero.cover`: plik hero z `/assets/work/<slug>/case/`.
 - `hero.coverBg`: kolor tła pod obrazkiem hero. Obrazek wtedy wyśrodkowany: `coverWidth` (domyślnie 80%), `coverMaxWidth` (górny limit).
@@ -201,17 +218,23 @@ Plik trzyma samą treść (tekst i lista obrazków). Układ robi szablon `src/pa
 
 ### Komponent Section (`src/components/Section.astro`)
 Sekcja tekstowa: szyna etykiety + kolumna treści, wspólna dla About i case studies. Style w `global.css` (`.section*`).
-- `label`: śródtytuł w szynie (WERSALIKI robi CSS).
+- `label`: śródtytuł w szynie (WERSALIKI robi CSS), w kodzie `<h2>`.
+- `id`: kotwica sekcji (About: `id="about"` dla „Learn more about me”).
 - `line` (domyślnie true): linia na górze sekcji. About: true, case study: zwykle false.
 - `last` (false): ostatnia sekcja, bez dolnego odstępu 200px.
 - `reveal` (true): animacja pojawiania na scroll. false = elementy statyczne (case study).
 - `figLg` (false): duży odstęp tekst do figury (200 desktop, 96 mobile) zamiast 48.
 - `gapLg` (false): mobile, odstęp etykieta do treści 80px zamiast 16 (About: Education).
 - `textOnly` (false): sam tekst, bez figury. Szablon case study ustawia go sam dla ostatniej sekcji bez obrazka.
-- Treść przez `<slot/>`. Opcjonalny slot `fig`: obrazki na pełną szerokość pod tekstem, 48px od tekstu, 16px między obrazkami.
+- Treść przez `<slot/>`. Opcjonalny slot `fig`: obrazki na pełną szerokość pod tekstem, 48px od tekstu, 16px między obrazkami. Pusty slot nie zostawia kontenera, więc koniec case study ma równe 200px (mobile 96px) do „Next projects”.
 
 ### Komponent CasePanel (`src/components/CasePanel.astro`)
 Grupa obrazków na kolorowym tle pełnej szerokości. Tło styka się z figurą nad nim na 0px.
 - `width`: szerokość obrazka na desktopie (domyślnie 80%). `widthMobile`: inna na mobile (domyślnie = `width`). Idą zmiennymi CSS, żeby dało się je nadpisać na telefonie.
 - `padY`: odstęp góra i dół tła (domyślnie 200 desktop, 96 mobile). `padY: 0` = tło widać tylko po bokach. `padYMobile`: osobny odstęp na mobile.
 - `gap`: odstęp między obrazkami (domyślnie 80 desktop, 32 mobile). `gap: 0` = obrazki się stykają.
+
+### Layout, stopka i 404
+- `Layout.astro`: treść strony w `<main id="main">`. Prop `noindex` dodaje `<meta name="robots" content="noindex">` (strona 404). Ikona na ekran iPhone'a: `public/apple-touch-icon.png` (180×180, monogram AS na białym).
+- Stopka: rok w „Copyright ©” liczony przy każdej publikacji (data budowania strony).
+- `src/pages/404.astro`: strona 404 na szablonie strony (nawigacja, stopka, link do HP). Netlify pokazuje ją sama pod każdym błędnym adresem. Nagłówek „Page not found.”, link „Back to home” (akcept Arka 19.12.2026).

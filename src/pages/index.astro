@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Tile from '../components/Tile.astro';
 import { work } from '../data/work.js';
+import { imgAttrs } from '../lib/image.js';
+
+const heroSizes = '(max-width: 800px) 50vw, 24vw';
 ---
 
 <Layout
@@ -12,10 +15,10 @@ import { work } from '../data/work.js';
     <section class="hero">
       <div class="hero-media">
         <div class="hero-stack">
-          <img class="hero-shot" src="/assets/site/hero/hero-1.webp" alt="Selected project preview" />
-          <img class="hero-shot" src="/assets/site/hero/hero-2.webp" alt="" aria-hidden="true" />
-          <img class="hero-shot" src="/assets/site/hero/hero-3.webp" alt="" aria-hidden="true" />
-          <img class="hero-shot" src="/assets/site/hero/hero-4.webp" alt="" aria-hidden="true" />
+          <img class="hero-shot" {...imgAttrs('/assets/site/hero/hero-1.webp', heroSizes)} alt="Selected project preview" fetchpriority="high" />
+          <img class="hero-shot" {...imgAttrs('/assets/site/hero/hero-2.webp', heroSizes)} alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
+          <img class="hero-shot" {...imgAttrs('/assets/site/hero/hero-3.webp', heroSizes)} alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
+          <img class="hero-shot" {...imgAttrs('/assets/site/hero/hero-4.webp', heroSizes)} alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
         </div>
       </div>
       <div class="hero-text">

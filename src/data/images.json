@@ -1,0 +1,520 @@
+{
+  "/assets/site/ArekSobczyk.png": {
+    "w": 1200,
+    "h": 630
+  },
+  "/assets/site/about/arek.webp": {
+    "w": 639,
+    "h": 915
+  },
+  "/assets/site/about/brands.webp": {
+    "w": 2028,
+    "h": 1620,
+    "m": "/assets/mobile/site/about/brands.webp",
+    "mw": 1400
+  },
+  "/assets/site/hero/hero-1.webp": {
+    "w": 1800,
+    "h": 2400,
+    "m": "/assets/mobile/site/hero/hero-1.webp",
+    "mw": 1400
+  },
+  "/assets/site/hero/hero-2.webp": {
+    "w": 1800,
+    "h": 2400,
+    "m": "/assets/mobile/site/hero/hero-2.webp",
+    "mw": 1400
+  },
+  "/assets/site/hero/hero-3.webp": {
+    "w": 1800,
+    "h": 2400,
+    "m": "/assets/mobile/site/hero/hero-3.webp",
+    "mw": 1400
+  },
+  "/assets/site/hero/hero-4.webp": {
+    "w": 1800,
+    "h": 2400,
+    "m": "/assets/mobile/site/hero/hero-4.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/01.webp": {
+    "w": 3360,
+    "h": 2092,
+    "m": "/assets/mobile/work/ania-kruk/case/01.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/02_Wireframes.webp": {
+    "w": 3360,
+    "h": 2706,
+    "m": "/assets/mobile/work/ania-kruk/case/02_Wireframes.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/03_a.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/03_a.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/03_b.webp": {
+    "w": 3360,
+    "h": 3440,
+    "m": "/assets/mobile/work/ania-kruk/case/03_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/03_c.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/03_c.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/04_a_1.webp": {
+    "w": 3360,
+    "h": 1880,
+    "m": "/assets/mobile/work/ania-kruk/case/04_a_1.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/04_a_2.webp": {
+    "w": 3360,
+    "h": 1420,
+    "m": "/assets/mobile/work/ania-kruk/case/04_a_2.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/04_a_3.webp": {
+    "w": 3360,
+    "h": 1710,
+    "m": "/assets/mobile/work/ania-kruk/case/04_a_3.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/04_b.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/04_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/05_a.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/05_a.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/05_b.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/05_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/06_a.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/06_a.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/06_b.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/06_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/06_c.webp": {
+    "w": 3360,
+    "h": 1830,
+    "m": "/assets/mobile/work/ania-kruk/case/06_c.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_a.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_a.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_b.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_c.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_c.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_d.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_d.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_e.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_e.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/07_f.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/07_f.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/08_a.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/08_a.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/08_b.webp": {
+    "w": 3360,
+    "h": 4520,
+    "m": "/assets/mobile/work/ania-kruk/case/08_b.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/08_c.webp": {
+    "w": 3360,
+    "h": 2080,
+    "m": "/assets/mobile/work/ania-kruk/case/08_c.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/09.webp": {
+    "w": 3360,
+    "h": 3622,
+    "m": "/assets/mobile/work/ania-kruk/case/09.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/case/Hero.webp": {
+    "w": 3840,
+    "h": 2160,
+    "m": "/assets/mobile/work/ania-kruk/case/Hero.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/cover.webp": {
+    "w": 2784,
+    "h": 2522,
+    "m": "/assets/mobile/work/ania-kruk/cover.webp",
+    "mw": 1400
+  },
+  "/assets/work/ania-kruk/ui.webp": {
+    "w": 2784,
+    "h": 1732,
+    "m": "/assets/mobile/work/ania-kruk/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/00_hero.webp": {
+    "w": 3840,
+    "h": 2048,
+    "m": "/assets/mobile/work/apaczka/case/00_hero.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/01.webp": {
+    "w": 3840,
+    "h": 2092,
+    "m": "/assets/mobile/work/apaczka/case/01.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/02.webp": {
+    "w": 3840,
+    "h": 2880,
+    "m": "/assets/mobile/work/apaczka/case/02.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/03.webp": {
+    "w": 3360,
+    "h": 2280,
+    "m": "/assets/mobile/work/apaczka/case/03.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/04-a.webp": {
+    "w": 3360,
+    "h": 3720,
+    "m": "/assets/mobile/work/apaczka/case/04-a.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/04-b1.webp": {
+    "w": 1640,
+    "h": 2000,
+    "m": "/assets/mobile/work/apaczka/case/04-b1.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/04-b2.webp": {
+    "w": 1640,
+    "h": 2000,
+    "m": "/assets/mobile/work/apaczka/case/04-b2.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/05.webp": {
+    "w": 3840,
+    "h": 4494,
+    "m": "/assets/mobile/work/apaczka/case/05.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/06-a.webp": {
+    "w": 3360,
+    "h": 3924,
+    "m": "/assets/mobile/work/apaczka/case/06-a.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/06-b1.webp": {
+    "w": 1640,
+    "h": 2000,
+    "m": "/assets/mobile/work/apaczka/case/06-b1.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/06-b2.webp": {
+    "w": 1640,
+    "h": 2000,
+    "m": "/assets/mobile/work/apaczka/case/06-b2.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/07-a1.webp": {
+    "w": 1640,
+    "h": 1320,
+    "m": "/assets/mobile/work/apaczka/case/07-a1.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/07-a2.webp": {
+    "w": 1640,
+    "h": 1320,
+    "m": "/assets/mobile/work/apaczka/case/07-a2.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/07-b1.webp": {
+    "w": 1640,
+    "h": 1320,
+    "m": "/assets/mobile/work/apaczka/case/07-b1.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/07-b2.webp": {
+    "w": 1640,
+    "h": 1320,
+    "m": "/assets/mobile/work/apaczka/case/07-b2.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/08.webp": {
+    "w": 3840,
+    "h": 2280,
+    "m": "/assets/mobile/work/apaczka/case/08.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/09-a.webp": {
+    "w": 3360,
+    "h": 1800,
+    "m": "/assets/mobile/work/apaczka/case/09-a.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/09-b1.webp": {
+    "w": 1640,
+    "h": 1800,
+    "m": "/assets/mobile/work/apaczka/case/09-b1.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/09-b2.webp": {
+    "w": 1640,
+    "h": 1800,
+    "m": "/assets/mobile/work/apaczka/case/09-b2.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/09-c.webp": {
+    "w": 3360,
+    "h": 1800,
+    "m": "/assets/mobile/work/apaczka/case/09-c.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/10.webp": {
+    "w": 3840,
+    "h": 2280,
+    "m": "/assets/mobile/work/apaczka/case/10.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/case/11.webp": {
+    "w": 3360,
+    "h": 2000,
+    "m": "/assets/mobile/work/apaczka/case/11.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/cover.webp": {
+    "w": 3840,
+    "h": 2836,
+    "m": "/assets/mobile/work/apaczka/cover.webp",
+    "mw": 1400
+  },
+  "/assets/work/apaczka/ui.webp": {
+    "w": 3840,
+    "h": 2092,
+    "m": "/assets/mobile/work/apaczka/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/home-gallery/cover.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/home-gallery/cover.webp",
+    "mw": 1400
+  },
+  "/assets/work/home-gallery/ui.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/home-gallery/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v01.webp": {
+    "w": 3800,
+    "h": 2442,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v01.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v02.webp": {
+    "w": 2800,
+    "h": 7082,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v02.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v03.webp": {
+    "w": 3800,
+    "h": 2931,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v03.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v04.webp": {
+    "w": 3800,
+    "h": 2674,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v04.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v05-a.webp": {
+    "w": 3840,
+    "h": 2230,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v05-a.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v05-b.webp": {
+    "w": 3840,
+    "h": 2230,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v05-b.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v05-c.webp": {
+    "w": 3840,
+    "h": 2230,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v05-c.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v05-d.webp": {
+    "w": 3840,
+    "h": 2230,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v05-d.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v05-e.webp": {
+    "w": 3840,
+    "h": 2230,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v05-e.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v06.webp": {
+    "w": 3600,
+    "h": 2703,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v06.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/case/K2_Case_BOT_v07.webp": {
+    "w": 2355,
+    "h": 2237,
+    "m": "/assets/mobile/work/k2-bank/case/K2_Case_BOT_v07.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-bank/ui.webp": {
+    "w": 2000,
+    "h": 1285,
+    "m": "/assets/mobile/work/k2-bank/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-internet/cover.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/k2-internet/cover.webp",
+    "mw": 1400
+  },
+  "/assets/work/k2-internet/ui.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/k2-internet/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/pko/cover.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/pko/cover.webp",
+    "mw": 1400
+  },
+  "/assets/work/pko/ui.webp": {
+    "w": 1856,
+    "h": 1856,
+    "m": "/assets/mobile/work/pko/ui.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/00.webp": {
+    "w": 2160,
+    "h": 2160,
+    "m": "/assets/mobile/work/woshwosh/case/00.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/01.webp": {
+    "w": 3360,
+    "h": 2104,
+    "m": "/assets/mobile/work/woshwosh/case/01.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/02.webp": {
+    "w": 3360,
+    "h": 1790,
+    "m": "/assets/mobile/work/woshwosh/case/02.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/03.webp": {
+    "w": 3360,
+    "h": 2604,
+    "m": "/assets/mobile/work/woshwosh/case/03.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/04.webp": {
+    "w": 3360,
+    "h": 3670,
+    "m": "/assets/mobile/work/woshwosh/case/04.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/05.webp": {
+    "w": 3360,
+    "h": 2198,
+    "m": "/assets/mobile/work/woshwosh/case/05.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/06.webp": {
+    "w": 3360,
+    "h": 4638,
+    "m": "/assets/mobile/work/woshwosh/case/06.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/07.webp": {
+    "w": 3360,
+    "h": 2104,
+    "m": "/assets/mobile/work/woshwosh/case/07.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/08.webp": {
+    "w": 3360,
+    "h": 2886,
+    "m": "/assets/mobile/work/woshwosh/case/08.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/case/Hero.webp": {
+    "w": 3840,
+    "h": 1920,
+    "m": "/assets/mobile/work/woshwosh/case/Hero.webp",
+    "mw": 1400
+  },
+  "/assets/work/woshwosh/cover.webp": {
+    "w": 2160,
+    "h": 2160,
+    "m": "/assets/mobile/work/woshwosh/cover.webp",
+    "mw": 1400
+  }
+}

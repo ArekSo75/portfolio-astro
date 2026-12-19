@@ -1,5 +1,8 @@
 import { scroll, animate, stagger } from "motion";
 
+const root = document.documentElement;
+const live = root.classList.contains('js');
+if (live) root.classList.add('js-on');
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -13,10 +16,12 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 const EASE = [0.16, 1, 0.3, 1];
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const overlay = document.getElementById('menuOverlay');
 const openBtn = document.getElementById('menuOpen');
 const menuReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menuWide = matchMedia('(min-width: 801px)');
 
 const menuWords = [];
 if (overlay) {
@@ -30,38 +35,54 @@ if (overlay) {
   });
 }
 
+const isMenuOpen = () => !!overlay && overlay.classList.contains('open');
+const setInert = (on) => document.querySelectorAll('main, footer').forEach((el) => { el.inert = on; });
+
+function setToggle(open) {
+  if (!openBtn) return;
+  openBtn.classList.toggle('open', open);
+  openBtn.setAttribute('aria-expanded', String(open));
+  openBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 function openMenu() {
   overlay.classList.add('open');
-  if (openBtn) openBtn.classList.add('open');
+  setToggle(true);
   overlay.setAttribute('aria-hidden', 'false');
   document.body.classList.add('menu-open');
   document.body.style.overflow = 'hidden';
+  setInert(true);
   if (!menuReduce && menuWords.length) {
     menuWords.forEach((w) => { w.style.transform = 'translateY(110%)'; });
     animate(menuWords, { y: ['110%', '0%'] }, { duration: 0.7, delay: stagger(0.06), ease: EASE });
   } else {
     menuWords.forEach((w) => { w.style.transform = 'none'; });
   }
+  const first = overlay.querySelector('a');
+  if (first) first.focus({ preventScroll: true });
 }
-function closeMenu() {
+function closeMenu(restoreFocus = false) {
+  if (!isMenuOpen()) return;
   overlay.classList.remove('open');
-  if (openBtn) openBtn.classList.remove('open');
+  setToggle(false);
   overlay.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('menu-open');
   document.body.style.overflow = '';
-  menuWords.forEach((w) => { w.style.transform = 'translateY(110%)'; });
+  setInert(false);
+  if (restoreFocus && openBtn) openBtn.focus({ preventScroll: true });
 }
 function toggleMenu() {
-  if (overlay.classList.contains('open')) closeMenu(); else openMenu();
+  if (isMenuOpen()) closeMenu(); else openMenu();
 }
 
 if (openBtn) openBtn.addEventListener('click', toggleMenu);
 if (overlay) {
-  overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu()));
 }
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isMenuOpen()) closeMenu(true); });
+menuWide.addEventListener('change', (e) => { if (e.matches) closeMenu(); });
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = !live || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!reduceMotion) {
   document.querySelectorAll('.tile .shot').forEach((shot) => {
@@ -72,39 +93,30 @@ if (!reduceMotion) {
   });
 }
 
-const heroShots = [...document.querySelectorAll('.hero-shot')];
-if (heroShots.length > 1 && !reduceMotion) {
-  let cur = 0, z = 1;
-  const HOLD = 700;
-  const FADE = 0.25;
-  heroShots.forEach((s, i) => { s.style.opacity = i === 0 ? '1' : '0'; s.style.zIndex = i === 0 ? '1' : '0'; });
-  setInterval(() => {
-    cur = (cur + 1) % heroShots.length;
-    const el = heroShots[cur];
-    el.style.opacity = '0';
-    el.style.zIndex = String(++z + 1);
-    animate(el, { opacity: 1 }, { duration: FADE, ease: 'easeOut' });
-  }, HOLD);
-}
-
 const heroMedia = document.querySelector('.hero-media');
 const heroStack = document.querySelector('.hero-stack');
+const heroShots = [...document.querySelectorAll('.hero-shot')];
+const decoded = (img) => (img ? img.decode().catch(() => {}) : Promise.resolve());
+
+let maskDone = Promise.resolve();
 if (heroMedia) {
   if (reduceMotion) {
     heroMedia.style.clipPath = 'none';
     if (heroStack) heroStack.style.transform = 'none';
   } else {
-    setTimeout(() => {
+    maskDone = Promise.all([Promise.race([decoded(heroShots[0]), wait(1200)]), wait(100)]).then(() => {
       animate(
         heroMedia,
         { clipPath: ['inset(100% 0 0 0 round 4px)', 'inset(0% 0 0 0 round 4px)'] },
         { duration: 1.0, ease: EASE }
       );
       if (heroStack) animate(heroStack, { y: ['10%', '0%'] }, { duration: 1.0, ease: EASE });
-    }, 100);
+      return wait(1000);
+    });
   }
 }
 
+let headlineDone = Promise.resolve();
 const headline = document.querySelector('.hero-text h1');
 if (headline) {
   const tokens = [];
@@ -117,7 +129,7 @@ if (headline) {
   const wordEls = [];
   tokens.forEach((tok, i) => {
     if (tok.br) { headline.appendChild(document.createElement('br')); return; }
-    const parts = tok.w.split(/(?<=-)/);
+    const parts = tok.w.split('-').map((p, j, arr) => (j < arr.length - 1 ? p + '-' : p)).filter(Boolean);
     parts.forEach((p, j) => {
       const mask = document.createElement('span');
       mask.className = 'mask';
@@ -138,13 +150,15 @@ if (headline) {
   if (reduceMotion) {
     wordEls.forEach((el) => { el.style.transform = 'none'; });
   } else {
+    const delay = heroMedia ? 450 : 100;
     setTimeout(() => {
       animate(
         wordEls,
         { y: ['115%', '0%'] },
         { duration: 0.9, delay: stagger(0.03), ease: EASE }
       );
-    }, 450);
+    }, delay);
+    headlineDone = wait(delay + 900 + 30 * wordEls.length);
   }
 }
 
@@ -152,6 +166,28 @@ const sendLinks = document.querySelectorAll('.send');
 if (sendLinks.length) {
   if (reduceMotion) sendLinks.forEach((l) => { l.style.opacity = '1'; });
   else setTimeout(() => animate(sendLinks, { opacity: [0, 1], y: [24, 0] }, { duration: 0.6, delay: stagger(0.08), ease: EASE }), 1150);
+}
+
+if (heroShots.length > 1 && !reduceMotion) {
+  let cur = 0, z = 1, timer = 0, visible = true, ready = false;
+  const HOLD = 700;
+  const FADE = 0.25;
+  heroShots.forEach((s, i) => { s.style.opacity = i === 0 ? '1' : '0'; s.style.zIndex = i === 0 ? '1' : '0'; });
+  const tick = () => {
+    cur = (cur + 1) % heroShots.length;
+    const el = heroShots[cur];
+    el.style.opacity = '0';
+    el.style.zIndex = String(++z + 1);
+    animate(el, { opacity: 1 }, { duration: FADE, ease: 'easeOut' });
+  };
+  const sync = () => {
+    const run = ready && visible && !document.hidden;
+    if (run && !timer) timer = setInterval(tick, HOLD);
+    else if (!run && timer) { clearInterval(timer); timer = 0; }
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(heroMedia || heroShots[0]);
+  document.addEventListener('visibilitychange', sync);
+  Promise.all([maskDone, headlineDone, ...heroShots.map(decoded)]).then(() => { ready = true; sync(); });
 }
 
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;

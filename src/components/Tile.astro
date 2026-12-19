@@ -1,15 +1,17 @@
 ---
+import { imgAttrs } from '../lib/image.js';
+
 const { item } = Astro.props;
 const { title, desc, role, year, href, external, badge, wide, media } = item;
 
 const mediaStyles = [];
-if (media.cover) mediaStyles.push(`background-image:url('/assets/${media.cover}')`);
 if (media.bgColor) mediaStyles.push(`background-color:${media.bgColor}`);
 if (media.ar) mediaStyles.push(`--ar: ${media.ar}`);
 if (media.overlay != null) mediaStyles.push(`--overlay: ${media.overlay}`);
-const mediaStyle = mediaStyles.join('; ');
+const mediaStyle = mediaStyles.join('; ') || undefined;
 
 const shotStyle = media.shotW ? `--shot-w: ${media.shotW}` : undefined;
+const sizes = wide ? '100vw' : '(max-width: 800px) 100vw, 60vw';
 
 const tileClass = wide ? 'tile tile-wide' : 'tile';
 const Tag = href ? 'a' : 'div';
@@ -22,7 +24,8 @@ const linkAttrs = href
 
 <Tag class={tileClass} data-badge={badge} {...linkAttrs}>
   <div class="tile-media" style={mediaStyle}>
-    <img class="shot" style={shotStyle} src={`/assets/${media.shot}`} alt={title} />
+    {media.cover && <img class="tile-cover" {...imgAttrs(`/assets/${media.cover}`, sizes)} alt="" loading="lazy" decoding="async" />}
+    <img class="shot" style={shotStyle} {...imgAttrs(`/assets/${media.shot}`, sizes)} alt={href ? '' : title} loading="lazy" decoding="async" />
   </div>
   <div class="caption t-body-20">
     <div class="cap-main">

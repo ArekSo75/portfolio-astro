@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
+import { imgAttrs } from '../lib/image.js';
 
 const experience = [
   { co: 'Move Closer', role: 'Senior UI/UX Designer',                years: '2022–present', desc: 'Designing e‑commerce solutions and complex applications in an agile environment.' },
@@ -25,6 +26,9 @@ const education = [
   { title: 'SWPS University', sub: 'MA in Psychology', note: 'Specialization in Market & Advertising Psychology', year: '2003' },
 ];
 
+const rowSizes = '(max-width: 800px) 50vw, 33vw';
+const footSizes = '(max-width: 800px) 50vw, 25vw';
+
 const courses = [
   { title: 'AI Skills for Tomorrow – Google & SGH', year: '2025' },
   { title: 'Framer',           year: '2025' },
@@ -42,7 +46,7 @@ const courses = [
     <section class="hero">
       <div class="hero-media">
         <div class="hero-stack">
-          <img class="hero-shot" src="/assets/site/about/arek.webp" alt="Arek Sobczyk" />
+          <img class="hero-shot" {...imgAttrs('/assets/site/about/arek.webp')} alt="Arek Sobczyk" fetchpriority="high" />
         </div>
       </div>
       <div class="hero-text">
@@ -56,13 +60,12 @@ const courses = [
   </div>
 
   <div class="hero-row">
-    <img src="/assets/site/hero/hero-1.webp" alt="Ania Kruk" />
-    <img src="/assets/site/hero/hero-3.webp" alt="Namoi" />
-    <img class="img-3" src="/assets/site/hero/hero-4.webp" alt="Art Prints" />
+    <img {...imgAttrs('/assets/site/hero/hero-1.webp', rowSizes)} alt="Ania Kruk" loading="lazy" decoding="async" />
+    <img {...imgAttrs('/assets/site/hero/hero-3.webp', rowSizes)} alt="Namoi" loading="lazy" decoding="async" />
+    <img class="img-3" {...imgAttrs('/assets/site/hero/hero-4.webp', rowSizes)} alt="Art Prints" loading="lazy" decoding="async" />
   </div>
 
-  <Section label="About">
-    <span id="about"></span>
+  <Section label="About" id="about">
     <p class="statement reveal t-body-20">I spent 13 years at the digital agency K2 Internet, working with brands such as Google, Coca-Cola, IKEA, PLAY, PKO Bank Polski, Pekao SA., and more.</p>
     <p class="statement reveal t-body-20">Later, in a startup, I had the chance to work directly with the CEO and experience the fast-paced culture of building a product close to the business.</p>
     <p class="statement reveal t-body-20">Currently, as a Senior UX/UI Designer at Move Closer, I design e‑commerce solutions and custom software, working closely with clients and developers.</p>
@@ -70,7 +73,7 @@ const courses = [
   </Section>
 
   <Section label="Experience">
-      <h2 class="sec-title reveal t-display-55">Two decades of design, from agency to&nbsp;product.</h2>
+      <h3 class="sec-title reveal t-display-55">Two decades of design, from agency to&nbsp;product.</h3>
       <ul class="exp-list">
         {experience.map((e) => (
           <li class="exp-row reveal">
@@ -86,26 +89,26 @@ const courses = [
   </Section>
 
   <Section label="Selected clients">
-      <h2 class="sec-title reveal t-display-55">Brands I’ve designed for.</h2>
-      <img class="clients reveal" src="/assets/site/about/brands.webp" alt="Selected clients: Coca-Cola, Google, IKEA, Nokia, Nationale-Nederlanden, Toyota Financial Services, PKO Bank Polski, Bank Pekao, PLAY, Centrum Nauki Kopernik, Orlen, Shell, Ania Kruk, Leroy Merlin, MultiSport, Ministerstwo Zdrowia" />
+      <h3 class="sec-title reveal t-display-55">Brands I’ve designed for.</h3>
+      <img class="clients reveal" {...imgAttrs('/assets/site/about/brands.webp', '(max-width: 800px) 100vw, 800px')} loading="lazy" decoding="async" alt="Selected clients: Coca-Cola, Google, IKEA, Nokia, Nationale-Nederlanden, Toyota Financial Services, PKO Bank Polski, Bank Pekao, PLAY, Centrum Nauki Kopernik, Orlen, Shell, Ania Kruk, Leroy Merlin, MultiSport, Ministerstwo Zdrowia" />
   </Section>
 
   <Section label="Skills">
-      <h2 class="sec-title reveal t-display-55">From idea to a working product.</h2>
+      <h3 class="sec-title reveal t-display-55">From idea to a working product.</h3>
       <ul class="tags tags-lg reveal">
         {skills.map((s) => <li class="t-display-40">{s}</li>)}
       </ul>
   </Section>
 
   <Section label="Industries">
-      <h2 class="sec-title reveal t-display-55">Agency years, many industries.</h2>
+      <h3 class="sec-title reveal t-display-55">Agency years, many industries.</h3>
       <ul class="tags reveal">
         {industries.map((s) => <li class="t-body-20">{s}</li>)}
       </ul>
   </Section>
 
   <Section label="Education &amp; Courses" last gapLg>
-      <h2 class="sec-title sec-title-tight reveal t-display-55">Education</h2>
+      <h3 class="sec-title sec-title-tight reveal t-display-55">Education</h3>
       <ul class="ec-list">
         {education.map((e) => (
           <li class="ec-row reveal t-body-20">
@@ -121,7 +124,7 @@ const courses = [
         ))}
       </ul>
 
-      <h2 class="sec-title sec-title-2 sec-title-tight reveal t-display-55">Courses</h2>
+      <h3 class="sec-title sec-title-2 sec-title-tight reveal t-display-55">Courses</h3>
       <ul class="ec-list">
         {courses.map((c) => (
           <li class="ec-row reveal t-body-20">
@@ -139,10 +142,10 @@ const courses = [
   </Section>
 
   <div class="foot-row">
-    <img class="fr-1" src="/assets/site/hero/hero-1.webp" alt="Ania Kruk" />
-    <img class="fr-2" src="/assets/site/hero/hero-2.webp" alt="3digits" />
-    <img class="fr-3" src="/assets/site/hero/hero-3.webp" alt="Namoi" />
-    <img class="fr-4" src="/assets/site/hero/hero-4.webp" alt="Home Gallery" />
+    <img class="fr-1" {...imgAttrs('/assets/site/hero/hero-1.webp', footSizes)} alt="Ania Kruk" loading="lazy" decoding="async" />
+    <img class="fr-2" {...imgAttrs('/assets/site/hero/hero-2.webp', footSizes)} alt="3digits" loading="lazy" decoding="async" />
+    <img class="fr-3" {...imgAttrs('/assets/site/hero/hero-3.webp', footSizes)} alt="Namoi" loading="lazy" decoding="async" />
+    <img class="fr-4" {...imgAttrs('/assets/site/hero/hero-4.webp', footSizes)} alt="Home Gallery" loading="lazy" decoding="async" />
   </div>
 </Layout>
 
@@ -181,6 +184,7 @@ const courses = [
   .sec-title {
     color: var(--black);
     margin-bottom: var(--space-80);
+    text-wrap: balance;
   }
   .statement + .tags { margin-top: var(--space-40); }
 

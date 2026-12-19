@@ -8,6 +8,7 @@ const {
   title = 'Arek Sobczyk, AI-native Product Designer',
   description = 'AI-native Product Designer with 20+ years of experience. I design directly in code and deliver working, clickable products instead of mockups.',
   image = '/assets/site/ArekSobczyk.png',
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -22,10 +23,19 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var fallback = function () { if (!root.classList.contains('js-on')) root.classList.remove('js'); };
+        addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') fallback(); }, true);
+        setTimeout(fallback, 2500);
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arek Sobczyk" />
@@ -44,6 +54,7 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
 
     <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -56,7 +67,9 @@ posthog.init('phc_v5u95uuGh8wSMFad7XQMUsnnmqSyqbfsWxcFQEtWMZ4V',{api_host:'https
   <body>
     <div class="wrap">
       <Nav />
-      <slot />
+      <main id="main">
+        <slot />
+      </main>
       <Footer />
     </div>
 

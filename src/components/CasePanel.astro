@@ -1,4 +1,6 @@
 ---
+import { imgAttrs } from '../lib/image.js';
+
 const { bg, width, widthMobile, padY, padYMobile, gap, images, base, alt } = Astro.props;
 const w = width || '80%';
 const imgStyle = `--pw:${w};--pw-m:${widthMobile || w}`;
@@ -11,7 +13,7 @@ const panelStyle = [
 ---
 <div class="case-panel" style={panelStyle}>
   {images.map((img) => (
-    <img style={imgStyle} src={`${base}/case/${img}`} alt={alt} />
+    <img style={imgStyle} {...imgAttrs(`${base}/case/${img}`)} alt={alt} loading="lazy" decoding="async" />
   ))}
 </div>
 

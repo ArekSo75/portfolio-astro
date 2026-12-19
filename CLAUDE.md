@@ -16,7 +16,7 @@ Lekki, statyczny serwis portfolio na własnej domenie `areksobczyk.com` (darmowy
 ## Jak dodać case study
 1. Skopiuj `src/data/cases/ania-kruk.js` jako `src/data/cases/<slug>.js`, wypełnij treścią (pola opisuje `DESIGN.md`, sekcja 8).
 2. Dopisz import + wpis w `src/data/cases/index.js`.
-3. Wrzuć obrazki do `public/assets/work/<slug>/case/` (+ `cover.webp`/`ui.webp` dla składaka i kafelka HP).
+3. Wrzuć obrazki do `public/assets/work/<slug>/case/` (+ `cover.webp`/`ui.webp` dla składaka i kafelka HP), potem `node scripts/images.mjs` (wymiary i mniejsze wersje na telefon, opis w `DESIGN.md` → „Zdjęcia”).
 4. W `src/data/work.js` ustaw `href: '/case-study/<slug>'` na kafelku.
 Strona generuje się sama z szablonu. Układ/CSS zmieniasz RAZ w `[slug].astro` = wchodzi do wszystkich case studies.
 

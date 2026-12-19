@@ -1,24 +1,24 @@
 ---
-const { label, line = true, last = false, reveal = true, figLg = false, gapLg = false, textOnly = false } = Astro.props;
+const { label, id, line = true, last = false, reveal = true, figLg = false, gapLg = false, textOnly = false } = Astro.props;
 const cls = ['section'];
 if (line) cls.push('section--line');
 if (last) cls.push('section--last');
 if (gapLg) cls.push('section--gap-lg');
 if (textOnly) cls.push('section--text');
-const hasFig = Astro.slots.has('fig');
+const figHtml = Astro.slots.has('fig') ? (await Astro.slots.render('fig')).trim() : '';
 const rv = reveal ? ' reveal' : '';
 const figCls = ['section-fig'];
 if (reveal) figCls.push('reveal');
 if (figLg) figCls.push('section-fig--lg');
 ---
-<section class={cls.join(' ')}>
-  <div class={`section-label t-eyebrow${rv}`}>{label}</div>
+<section id={id} class={cls.join(' ')}>
+  <h2 class={`section-label t-eyebrow${rv}`}>{label}</h2>
   <div class="section-body">
     <slot />
   </div>
-  {hasFig && (
+  {figHtml && (
     <div class={figCls.join(' ')}>
-      <slot name="fig" />
+      <Fragment set:html={figHtml} />
     </div>
   )}
 </section>
