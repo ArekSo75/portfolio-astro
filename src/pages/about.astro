@@ -173,16 +173,16 @@ const courses = [
   .hero-row img {
     width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: var(--fig-radius);
     display: block;
   }
 
   .statement {
-    color: var(--black);
+    color: var(--text-primary);
   }
   .statement + .statement { margin-top: var(--space-24); }
   .sec-title {
-    color: var(--black);
+    color: var(--text-primary);
     margin-bottom: var(--space-80);
     text-wrap: balance;
   }
@@ -195,20 +195,20 @@ const courses = [
     align-items: start;
     column-gap: var(--space-24);
     padding: 28px 0;
-    border-top: 1px solid var(--gray-300);
+    border-top: 1px solid var(--border-subtle);
   }
   .exp-info { display: flex; flex-direction: column; }
-  .exp-co   { color: var(--black); }
-  .exp-role { color: var(--black); }
+  .exp-co   { color: var(--text-primary); }
+  .exp-role { color: var(--text-primary); }
   .exp-years {
-    color: var(--black);
+    color: var(--text-primary);
     text-align: right;
     white-space: nowrap;
   }
   .exp-desc {
     grid-column: 1 / -1;
     margin-top: 20px;
-    color: var(--gray-500);
+    color: var(--text-muted);
   }
 
   .ec-list { list-style: none; }
@@ -218,14 +218,14 @@ const courses = [
     column-gap: var(--space-24);
     align-items: start;
     padding: 20px 0;
-    border-top: 1px solid var(--gray-300);
+    border-top: 1px solid var(--border-subtle);
   }
   .ec-left  { display: flex; flex-direction: column; }
   .ec-right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-  .ec-title { color: var(--black); }
-  .ec-sub   { color: var(--black); }
-  .ec-val   { color: var(--black); white-space: nowrap; }
-  .ec-note  { color: var(--gray-500); }
+  .ec-title { color: var(--text-primary); }
+  .ec-sub   { color: var(--text-primary); }
+  .ec-val   { color: var(--text-primary); white-space: nowrap; }
+  .ec-note  { color: var(--text-muted); }
   .sec-title-tight { margin-bottom: var(--space-24); }
   .sec-title-2 { margin-top: 84px; }
 
@@ -235,16 +235,16 @@ const courses = [
     align-items: center;
     gap: 8px;
     padding: 8px 18px;
-    border: 1px solid var(--gray-300);
-    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
     white-space: nowrap;
   }
   .tags li::before {
     content: "";
     flex: 0 0 auto;
     width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--lime);
+    border-radius: var(--radius-full);
+    background: var(--accent-dot);
   }
   .tags-lg li { gap: 12px; padding: 10px 28px; }
 
@@ -256,7 +256,7 @@ const courses = [
     gap: var(--space-16);
     padding-top: var(--space-200);
   }
-  .foot-row img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .foot-row img { width: 100%; height: auto; border-radius: var(--fig-radius); display: block; }
 
   @media (max-width: 800px) {
     .hero { flex-direction: column; gap: var(--space-32); padding: 0; }

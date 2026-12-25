@@ -33,12 +33,23 @@ const titleHtml = data.hero.title
   .map((p) => (p.mute ? `<span class="hl-mute">${p.text}</span>` : p.text))
   .join('<br>');
 
+const isVideo = (f) => typeof f === 'string' && f.endsWith('.mp4');
+const posterOf = (f) => `${base}/case/${f.replace(/\.mp4$/, '.webp')}`;
+const videoAttrs = (f) => {
+  const poster = posterOf(f);
+  const { width, height } = imgAttrs(poster);
+  return { poster, width, height, style: width ? `aspect-ratio:${width} / ${height}` : undefined };
+};
+
 const coverStyle = data.hero.coverBg
   ? [
       `background:${data.hero.coverBg}`,
       data.hero.coverWidth && `--cover-w:${data.hero.coverWidth}`,
       data.hero.coverMaxWidth && `--cover-maxw:${data.hero.coverMaxWidth}`,
+      data.hero.coverPad && `--cover-pad:${data.hero.coverPad}`,
     ].filter(Boolean).join(';')
+  : data.hero.coverMobile
+  ? `--cover-bg-m:${data.hero.coverMobile.bg};--cover-pad-m:${data.hero.coverMobile.pad}`
   : undefined;
 ---
 
@@ -60,8 +71,10 @@ const coverStyle = data.hero.coverBg
     </section>
   </div>
 
-  <div class={`case-cover${data.hero.coverBg ? ' case-cover--panel' : ''}`} style={coverStyle}>
-    <img {...imgAttrs(`${base}/case/${data.hero.cover}`)} alt={data.title} fetchpriority="high" />
+  <div class={`case-cover${data.hero.coverBg ? ' case-cover--panel' : ''}${data.hero.coverPad ? ' case-cover--pad' : ''}${data.hero.coverMobile ? ' case-cover--mobile' : ''}${data.hero.coverParallax ? ' case-cover--plx' : ''}`} style={coverStyle} data-cover-plx={data.hero.coverParallax ? '' : undefined}>
+    {data.hero.coverVideo
+      ? <video class="case-video-file" {...videoAttrs(data.hero.coverVideo)} autoplay muted loop playsinline preload="auto" data-autoplay aria-label={data.title}><source src={`${base}/case/${data.hero.coverVideo}`} type="video/mp4" /></video>
+      : <img {...imgAttrs(`${base}/case/${data.hero.cover}`)} alt={data.title} fetchpriority="high" />}
   </div>
 
   {data.sections.map((s) => (
@@ -80,16 +93,16 @@ const coverStyle = data.hero.coverBg
       ))}
 
       {s.facts && (
-        <div class="case-facts t-body-20">
-          {s.facts.map(([k, v]) => <p><span class="muted">{k}:</span> {v}</p>)}
-        </div>
-      )}
-
-      {s.team && (
-        <div class="case-team t-body-20">
-          <p class="muted">Team:</p>
-          {s.team.map((m) => <p>{m}</p>)}
-        </div>
+        <dl class="case-facts t-body-20">
+          {s.facts.map(([k, v]) => (
+            <Fragment>
+              <dt class="muted">{k}</dt>
+              <dd>{typeof v === 'object' ? <a class="case-link" href={v.href} target="_blank" rel="noopener">{v.text}</a> : v}</dd>
+            </Fragment>
+          ))}
+          {s.team && <dt class="muted">Team</dt>}
+          {s.team && <dd>{s.team.map((m) => <p>{m}</p>)}</dd>}
+        </dl>
       )}
 
       {s.video && (
@@ -129,18 +142,31 @@ const coverStyle = data.hero.coverBg
           width && `--frow-w:${width}`,
           widthMobile && `--frow-w-m:${widthMobile}`,
           rowBg && `--frow-bg:${rowBg}`,
+          f.pad && `--frow-pad:${f.pad}`,
+          f.padMobile && `--frow-pad-m:${f.padMobile}`,
         ].filter(Boolean).join(';') || undefined;
+        const alt = `${data.title} – ${s.label}`;
+        const clip = (file, cls, style) => {
+          const v = videoAttrs(file);
+          return (
+            <video class={['fig-video', cls].filter(Boolean).join(' ')} poster={v.poster} width={v.width} height={v.height} style={[style, v.style].filter(Boolean).join(';') || undefined} muted loop playsinline preload="none" data-autoplay aria-label={alt}>
+              <source src={`${base}/case/${file}`} type="video/mp4" />
+            </video>
+          );
+        };
         return (
           <Fragment slot="fig">
             {isPanel
-              ? <CasePanel bg={f.panel} width={f.width} widthMobile={f.widthMobile} padY={f.padY} padYMobile={f.padYMobile} gap={f.gap} images={f.images} base={base} alt={`${data.title} – ${s.label}`} />
+              ? <CasePanel bg={f.panel} width={f.width} widthMobile={f.widthMobile} padY={f.padY} padYMobile={f.padYMobile} gap={f.gap} images={f.images} base={base} alt={alt} />
               : isRow
               ? <div class={rowCls} style={rowStyle}>
                   {f.row.map((img) => (
-                    <div class="fig-cell"><img {...imgAttrs(`${base}/case/${img}`, '50vw')} alt={`${data.title} – ${s.label}`} loading="lazy" decoding="async" /></div>
+                    <div class="fig-cell">{isVideo(img) ? clip(img) : <img {...imgAttrs(`${base}/case/${img}`, f.row.length > 1 ? '50vw' : '100vw')} alt={alt} loading="lazy" decoding="async" />}</div>
                   ))}
                 </div>
-              : <img class={imgCls} style={imgStyle} {...imgAttrs(`${base}/case/${src}`)} alt={`${data.title} – ${s.label}`} loading="lazy" decoding="async" />}
+              : isVideo(src)
+              ? clip(src, imgCls, imgStyle)
+              : <img class={imgCls} style={imgStyle} {...imgAttrs(`${base}/case/${src}`)} alt={alt} loading="lazy" decoding="async" />}
           </Fragment>
         );
       })}
@@ -194,29 +220,73 @@ const coverStyle = data.hero.coverBg
   }
 
   .case-cover { margin-top: var(--space-40); }
-  .case-cover img {
+  .case-cover img,
+  .case-cover video {
     display: block;
     width: 100%;
     height: auto;
     border-radius: var(--fig-radius);
   }
+  .case-cover video { object-fit: cover; }
   .case-cover--panel {
     padding: 0;
     display: flex;
     justify-content: center;
   }
   .case-cover--panel img { width: var(--cover-w, 80%); max-width: var(--cover-maxw, none); }
+  .case-cover--panel.case-cover--pad { padding-block: var(--cover-pad); border-radius: var(--fig-radius); }
+  .case-cover--panel.case-cover--pad :is(img, video) { width: var(--cover-w, 80%); max-width: var(--cover-maxw, none); }
+
+  .case-cover--plx {
+    --plx-y: 0%;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--fig-radius);
+  }
+  .case-cover--plx img {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    border-radius: 0;
+    transform: translateY(calc(-50% + var(--plx-y)));
+    will-change: transform;
+  }
+  @supports (animation-timeline: view()) {
+    .case-cover--plx { view-timeline: --cover-plx block; }
+    .case-cover--plx img {
+      transform: none;
+      animation: cover-plx linear both;
+      animation-timeline: --cover-plx;
+      animation-range: cover;
+    }
+  }
+  @keyframes cover-plx {
+    from { transform: translateY(calc(-50% - 8%)); }
+    to { transform: translateY(calc(-50% + 8%)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-cover--plx img { animation: none; transform: translateY(-50%); }
+  }
 
   .case-text + .case-text { margin-top: var(--space-24); }
-  .case-facts { margin-top: var(--space-48); }
-  .case-team { margin-top: var(--space-40); }
+  .case-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: var(--space-32);
+    margin: var(--space-48) 0 0;
+  }
+  .case-facts dd { margin: 0; min-width: 0; }
 
   .case-block + .case-block { margin-top: var(--space-48); }
-  .case-subhead { color: var(--black); margin-bottom: var(--space-16); }
+  .case-subhead { color: var(--text-primary); margin-bottom: var(--space-16); }
 
-  .case-lead { color: var(--black); }
+  .case-lead { color: var(--text-primary); }
 
-  .case-text :global(strong) { color: var(--black); font-weight: inherit; }
+  .case-link { color: var(--text-primary); padding-bottom: 0; }
+  .case-link::before, .case-link::after { bottom: -0.09em; height: 1.5px; }
+
+  .case-text :global(strong) { color: var(--text-primary); font-weight: inherit; }
 
   .case-video {
     position: relative;
@@ -256,8 +326,7 @@ const coverStyle = data.hero.coverBg
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--black);
-    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.6);
   }
   .case-band-shot {
     position: relative;
@@ -270,7 +339,7 @@ const coverStyle = data.hero.coverBg
   .case-next {
     margin-top: var(--space-200);
     padding: var(--space-40) 0 var(--space-40);
-    border-top: 1px solid var(--gray-300);
+    border-top: 1px solid var(--border-subtle);
   }
   .case-next .grid { margin-top: var(--space-200); }
 
@@ -279,8 +348,11 @@ const coverStyle = data.hero.coverBg
     .case-hero { padding: 0; }
     .case-hero .hero-text h1 { font-size: 15.7vw; letter-spacing: -0.03em; }
     .case-cover { margin-top: var(--space-32); }
+    .case-cover--mobile { background: var(--cover-bg-m); padding-block: var(--cover-pad-m); border-radius: var(--fig-radius); }
     .case-cover--panel { padding: 0; }
     .case-cover--panel img { width: 100%; }
+    .case-cover--panel.case-cover--pad { padding-block: var(--cover-pad); }
+    .case-cover--panel.case-cover--pad :is(img, video) { width: var(--cover-w, 80%); }
     .case-role,
     .case-year { display: none; }
     .case-intro { max-width: none; padding-right: var(--space-24); }

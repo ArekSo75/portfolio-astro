@@ -25,7 +25,7 @@ const linkAttrs = href
 <Tag class={tileClass} data-badge={badge} {...linkAttrs}>
   <div class="tile-media" style={mediaStyle}>
     {media.cover && <img class="tile-cover" {...imgAttrs(`/assets/${media.cover}`, sizes)} alt="" loading="lazy" decoding="async" />}
-    <img class="shot" style={shotStyle} {...imgAttrs(`/assets/${media.shot}`, sizes)} alt={href ? '' : title} loading="lazy" decoding="async" />
+    {media.shot && <img class="shot" style={shotStyle} {...imgAttrs(`/assets/${media.shot}`, sizes)} alt={href ? '' : title} loading="lazy" decoding="async" />}
   </div>
   <div class="caption t-body-20">
     <div class="cap-main">

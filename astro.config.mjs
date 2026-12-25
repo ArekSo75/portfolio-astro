@@ -23,6 +23,6 @@ function swiezyCss() {
 
 export default defineConfig({
   site: 'https://areksobczyk.com',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/ds') })],
   vite: { plugins: [swiezyCss()] },
 });

@@ -1,3 +1,7 @@
+const BG = '#454D5F';
+const dark = (...files) => ({ row: files, bg: BG, gap: '16px', gapMobile: '16px' });
+const phones = (...files) => ({ ...dark(...files), width: '86%', pad: '1.8%' });
+
 export const apaczka = {
   slug: 'apaczka',
   title: 'Apaczka',
@@ -13,6 +17,7 @@ export const apaczka = {
     role: 'Product Design',
     year: '2024',
     cover: '00_hero.webp',
+    coverParallax: true,
   },
 
   sections: [
@@ -28,7 +33,7 @@ export const apaczka = {
         ['Date', '2024'],
         ['Team', 'Wojtek Wawrzyniak, UX Design'],
       ],
-      figures: ['01.webp'],
+      figures: [dark('01.webp')],
     },
     {
       label: 'Key Challenges',
@@ -38,7 +43,7 @@ export const apaczka = {
         { lead: 'UX debt', text: 'Unintuitive user flows, years without optimization.' },
         { lead: 'New business models', text: 'Paid services in the PRO section needed a home.' },
       ],
-      figures: ['10.webp'],
+      figures: [dark('10.webp')],
     },
     {
       label: 'Process',
@@ -53,7 +58,7 @@ export const apaczka = {
       text: [
         'The old start page was just an order form. We replaced it with a dashboard displaying <strong>key data at a glance</strong>, so users see the most important information the moment they log in.',
       ],
-      figures: ['03.webp'],
+      figures: [dark('03.webp')],
     },
     {
       label: 'Order Form',
@@ -61,8 +66,8 @@ export const apaczka = {
         'We redesigned the order form from scratch, splitting it into <strong>three zones: data entry, dynamic tips and notifications, and carrier offers</strong>. The process got faster and easier to follow.',
       ],
       figures: [
-        '04-a.webp',
-        { row: ['04-b1.webp', '04-b2.webp'], gap: '32px', width: '90%', bg: '#F2F2F2' },
+        dark('04-a.webp'),
+        phones('04-b1.webp', '04-b2.webp'),
       ],
     },
     {
@@ -70,7 +75,7 @@ export const apaczka = {
       text: [
         '<strong>Full functionality on mobile.</strong> Rather than shrinking desktop screens, we redesigned many mechanisms specifically for smaller devices.',
       ],
-      figures: ['05.webp'],
+      figures: [dark('05.webp')],
     },
     {
       label: 'Apaczka PRO',
@@ -78,10 +83,10 @@ export const apaczka = {
         'We completely rethought the premium section: <strong>packages instead of single services</strong>. We designed the purchase flows, dashboards, configuration pages, and the up- and cross-selling mechanisms around them.',
       ],
       figures: [
-        '06-a.webp',
-        { row: ['06-b1.webp', '06-b2.webp'], gap: '32px', width: '90%', bg: '#F2F2F2' },
-        { row: ['07-a1.webp', '07-a2.webp'], gap: '32px', width: '90%', bg: '#F2F2F2' },
-        { row: ['07-b1.webp', '07-b2.webp'], gap: '32px', width: '90%', bg: '#F2F2F2' },
+        dark('06-a.webp'),
+        phones('06-b1.webp', '06-b2.webp'),
+        dark('07-a1.webp', '07-a2.webp'),
+        dark('07-b1.webp', '07-b2.webp'),
       ],
     },
     {
@@ -89,7 +94,7 @@ export const apaczka = {
       text: [
         'Service configuration screens continue the PRO experience. <strong>A live preview in the right column shows users the effect of their input as they type.</strong>',
       ],
-      figures: ['08.webp'],
+      figures: [dark('08.webp')],
     },
     {
       label: 'Complete shipping ecosystem',
@@ -97,9 +102,9 @@ export const apaczka = {
         'Beyond core shipping features, the platform covers the tools businesses need daily: help and support, user accounts, claims, invoices, integrations, imports, and contract management. <strong>Everything about shipping in one place.</strong>',
       ],
       figures: [
-        '09-a.webp',
-        { row: ['09-b1.webp', '09-b2.webp'], gap: '32px', width: '90%', bg: '#F2F2F2' },
-        '09-c.webp',
+        dark('09-a.webp'),
+        dark('09-b1.webp', '09-b2.webp'),
+        dark('09-c.webp'),
       ],
     },
     {
@@ -107,7 +112,7 @@ export const apaczka = {
       text: [
         'To keep hundreds of screens consistent, I built a <strong>design system</strong>: typography, color, components, and interaction patterns. It sped up development and made the platform easier to scale.',
       ],
-      figures: ['11.webp'],
+      figures: [dark('11.webp')],
     },
     {
       label: 'Impact',

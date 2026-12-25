@@ -1,0 +1,977 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import Tile from '../components/Tile.astro';
+import CasePanel from '../components/CasePanel.astro';
+import { work } from '../data/work.js';
+
+const aniaKruk = work.find((w) => w.title === 'Ania Kruk');
+const k2Internet = work.find((w) => w.title === 'K2 Internet');
+const homeGallery = work.find((w) => w.title === 'Home Gallery');
+const sampleWork = work.find((w) => w.title === 'Ania Kruk');
+const k2Bank = work.find((w) => w.title === 'K2 Bank');
+
+const longTile = {
+  ...aniaKruk,
+  title: 'Enterprise Omnichannel E-commerce Platform & Multi-Brand Design System',
+  desc: 'End-to-end redesign of checkout, product discovery, loyalty flows, and shared component architecture across web and mobile apps',
+  role: 'Lead Product Designer, UX Architecture, Design System, Frontend Prototyping',
+  year: '2024–2026',
+  href: undefined,
+  badge: 'Stress Test',
+};
+
+const spaceTokens = [
+  '--space-8',
+  '--space-12',
+  '--space-16',
+  '--space-24',
+  '--space-32',
+  '--space-40',
+  '--space-48',
+  '--space-64',
+  '--space-80',
+  '--space-96',
+  '--space-120',
+  '--space-200',
+];
+---
+
+<Layout
+  title="Design System – Arek Sobczyk"
+  description="Internal design system preview"
+  noindex={true}
+>
+  <div class="ds-head">
+    <h1 class="t-display-55">Design System</h1>
+    <div class="ds-meta t-note-16 muted">
+      <span id="dsFontStatus">Geist: checking...</span>
+      <span id="dsViewport">Viewport: measuring...</span>
+    </div>
+  </div>
+
+  <Section label="01 Color" reveal={false}>
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Text roles on --bg-page surface (measured from computed styles)</span>
+      <div class="ds-table">
+        <div class="ds-row" data-contrast-row>
+          <div class="ds-sample t-body-20" data-fg style="color: var(--text-primary); background: var(--bg-page);">
+            Primary text (--text-primary): Designing e-commerce solutions and complex applications directly in code.
+          </div>
+          <div class="ds-readout t-note-16 muted" data-contrast-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-contrast-row>
+          <div class="ds-sample t-body-20 muted" data-fg style="background: var(--bg-page);">
+            Muted text (--text-muted): UX/UI design, Senior Product Designer at Move Closer.
+          </div>
+          <div class="ds-readout t-note-16 muted" data-contrast-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-contrast-row>
+          <div class="ds-sample t-display-40" data-fg style="color: var(--text-display-muted); background: var(--bg-page);">
+            Display muted (--text-display-muted): only for giant case study H1
+          </div>
+          <div class="ds-readout t-note-16 muted" data-contrast-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-contrast-row>
+          <div class="ds-sample t-body-20" data-fg style="color: var(--text-display-muted); background: var(--bg-page);">
+            Display muted at body size (avoid): shows why --text-display-muted must not be used for paragraphs.
+          </div>
+          <div class="ds-readout t-note-16 muted" data-contrast-out>measuring...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Surface, border and accent</span>
+      <div class="ds-grid-3">
+        <div class="ds-cell">
+          <div class="ds-swatch ds-swatch-border" data-swatch-bg style="background: var(--bg-page); border-color: var(--border-subtle);">
+            <span class="t-note-16">Surface + border</span>
+          </div>
+          <span class="t-note-16 muted" data-swatch-out>--bg-page / --border-subtle</span>
+        </div>
+        <div class="ds-cell">
+          <div class="ds-swatch-line-wrap">
+            <span class="t-note-16">Hairline divider</span>
+            <div class="ds-hairline" data-swatch-bg style="background: var(--border-subtle);"></div>
+          </div>
+          <span class="t-note-16 muted" data-swatch-out>--border-subtle</span>
+        </div>
+        <div class="ds-cell">
+          <div class="ds-swatch-accent-wrap">
+            <div class="ds-swatch ds-swatch-lime" data-swatch-bg style="background: var(--accent-dot);"></div>
+            <span class="ds-dot-lime" aria-hidden="true"></span>
+          </div>
+          <span class="t-note-16 muted" data-swatch-out>--accent-dot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Spacing scale (--space-N)</span>
+      <div class="ds-space-list">
+        {spaceTokens.map((tok) => (
+          <div class="ds-space-row" data-space-row={tok}>
+            <code class="t-note-16">{tok}</code>
+            <div class="ds-space-track">
+              <div class="ds-space-bar" style={`width: var(${tok});`}></div>
+            </div>
+            <span class="t-note-16 muted" data-space-out>measuring...</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section label="02 Type" reveal={false}>
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Font load check and rendered type styles</span>
+      <div class="ds-table">
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">Hero h1 (-0.035em)</span>
+          <div class="ds-hero-sample" data-type-el>I’m a product designer.</div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.t-display-55</span>
+          <div class="t-display-55 ds-balance" data-type-el>Two decades of design, from agency to product and code.</div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.t-display-40</span>
+          <div class="t-display-40" data-type-el>2022–present · designing in code</div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.t-body-20</span>
+          <p class="t-body-20" data-type-el>I spent 13 years at the digital agency K2 Internet, working with brands such as Google, Coca-Cola, IKEA, PLAY, PKO Bank Polski, Pekao SA., and more.</p>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.t-eyebrow</span>
+          <div class="t-eyebrow" data-type-el>Education &amp; Courses</div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.t-note-16</span>
+          <div class="t-note-16" data-type-el>Awarded to only 5 participants out of several hundred</div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.send (-0.035em)</span>
+          <div><a href="#ds-motion-demo" class="send ds-send-static" data-type-el>Send me a message</a></div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+        <div class="ds-row" data-type-row>
+          <span class="ds-tag t-note-16 muted">.email (-0.035em)</span>
+          <div><a href="mailto:hello@areksobczyk.com" class="email" data-type-el>hello@areksobczyk.com</a></div>
+          <div class="ds-readout t-note-16 muted" data-type-out>measuring...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Numeric column check (years)</span>
+      <div class="ds-nums">
+        <div class="ds-num-col">
+          <span class="t-display-40">2025–2026</span>
+          <span class="t-display-40">2024</span>
+          <span class="t-display-40">2023</span>
+          <span class="t-display-40">2016</span>
+          <span class="t-display-40">2004–2006</span>
+        </div>
+        <div class="ds-num-col muted">
+          <span class="t-body-20">2025–2026</span>
+          <span class="t-body-20">2024</span>
+          <span class="t-body-20">2023</span>
+          <span class="t-body-20">2016</span>
+          <span class="t-body-20">2004–2006</span>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="03 Shape" reveal={false}>
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Corner radii on equal boxes (system tokens)</span>
+      <div class="ds-grid-3">
+        <div class="ds-cell" data-radius-row>
+          <div class="ds-shape-box" data-radius-el style="border-radius: var(--fig-radius);"></div>
+          <span class="t-note-16">--fig-radius (8px / 4px)</span>
+          <span class="t-note-16 muted" data-radius-out>measuring...</span>
+        </div>
+        <div class="ds-cell" data-radius-row>
+          <div class="ds-shape-box" data-radius-el style="border-radius: var(--radius-pill);"></div>
+          <span class="t-note-16">--radius-pill</span>
+          <span class="t-note-16 muted" data-radius-out>measuring...</span>
+        </div>
+        <div class="ds-cell" data-radius-row>
+          <div class="ds-shape-box ds-shape-circle" data-radius-el style="border-radius: var(--radius-full);"></div>
+          <span class="t-note-16">--radius-full</span>
+          <span class="t-note-16 muted" data-radius-out>measuring...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label t-note-16 muted">Nested radius and shadows</span>
+      <div class="ds-grid-2">
+        <div class="ds-cell">
+          <div class="ds-nest-outer">
+            <div class="ds-nest-inner"></div>
+          </div>
+          <span class="t-note-16 muted">Inner (--fig-radius) inside outer (--fig-radius) with --space-32 padding</span>
+        </div>
+        <div class="ds-cell ds-shadow-row">
+          <div class="ds-shadow-box" style="box-shadow: var(--shot-shadow);">
+            <span class="t-note-16">--shot-shadow</span>
+          </div>
+          <div class="ds-badge-preview">
+            <span class="t-note-16">See Case</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="04 Motion" reveal={false}>
+    <div id="ds-motion-demo" class="ds-motion-grid">
+      <button type="button" class="ds-motion-tile" data-motion-btn="nav">
+        <span class="t-note-16 muted">Nav underline · 0.55s cubic-bezier(.16, 1, .3, 1)</span>
+        <span class="ds-motion-stage">
+          <span class="ds-m-nav t-body-20">About,</span>
+        </span>
+      </button>
+
+      <button type="button" class="ds-motion-tile" data-motion-btn="send">
+        <span class="t-note-16 muted">.send sweep · 0.7s + 0.15s delay</span>
+        <span class="ds-motion-stage">
+          <span class="ds-m-send t-display-40">Send me a message</span>
+        </span>
+      </button>
+
+      <button type="button" class="ds-motion-tile" data-motion-btn="reveal">
+        <span class="t-note-16 muted">.reveal · 0.8s cubic-bezier(.2, .7, .2, 1), 22px</span>
+        <span class="ds-motion-stage">
+          <span class="ds-m-reveal t-body-20">Brands I’ve designed for.</span>
+        </span>
+      </button>
+
+      <button type="button" class="ds-motion-tile" data-motion-btn="badge">
+        <span class="t-note-16 muted">.cursor-badge · 0.35s in / 0.25s out / 0.1s press</span>
+        <span class="ds-motion-stage">
+          <span class="ds-m-badge t-note-16">See Case</span>
+        </span>
+      </button>
+
+      <button type="button" class="ds-motion-tile" data-motion-btn="burger">
+        <span class="t-note-16 muted">.menu-toggle · 0.4s cubic-bezier(.16, 1, .3, 1)</span>
+        <span class="ds-motion-stage">
+          <span class="ds-m-burger" aria-hidden="true"><span></span><span></span></span>
+        </span>
+      </button>
+    </div>
+  </Section>
+
+  <Section label="05 Icons" reveal={false}>
+    <p class="t-body-20 muted ds-intro-note">No icon library is installed. The site uses three CSS geometric marks.</p>
+    <div class="ds-grid-3">
+      <div class="ds-cell ds-mark-cell">
+        <div class="ds-mark-stage"><span class="ds-mark-eyebrow" aria-hidden="true"></span></div>
+        <span class="t-note-16">Eyebrow circle</span>
+        <span class="t-note-16 muted">1em, --text-primary</span>
+      </div>
+      <div class="ds-cell ds-mark-cell">
+        <div class="ds-mark-stage"><span class="ds-dot-lime" aria-hidden="true"></span></div>
+        <span class="t-note-16">Chip dot</span>
+        <span class="t-note-16 muted">12px, --accent-dot</span>
+      </div>
+      <div class="ds-cell ds-mark-cell">
+        <div class="ds-mark-stage">
+          <button type="button" class="ds-burger-demo" id="dsBurgerDemo" aria-label="Toggle menu icon preview" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+        <span class="t-note-16">Menu toggle</span>
+        <span class="t-note-16 muted">34×22px, 2.5px stroke</span>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="06 Components" reveal={false}>
+    <div class="ds-comp-block">
+      <span class="ds-label t-note-16 muted">Tile.astro (3 real variants + long-text stress test)</span>
+      <div class="ds-tile-grid">
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">internal link</span>
+          <Tile item={aniaKruk} />
+        </div>
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">external link</span>
+          <Tile item={k2Internet} />
+        </div>
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">non-clickable</span>
+          <Tile item={homeGallery} />
+        </div>
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">long text</span>
+          <Tile item={longTile} />
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-comp-block">
+      <span class="ds-label t-note-16 muted">CasePanel.astro (real component with Ania Kruk images)</span>
+      <div class="ds-panel-wrap">
+        <CasePanel
+          bg="#EFF0ED"
+          width="80%"
+          padY="var(--space-64)"
+          padYMobile="var(--space-32)"
+          gap="var(--space-32)"
+          base="/assets/work/ania-kruk"
+          images={['03_a.webp', '03_b.webp']}
+          alt="Ania Kruk"
+        />
+      </div>
+    </div>
+
+    <div class="ds-comp-block">
+      <span class="ds-label t-note-16 muted">Section.astro (line=true vs line=false, long label)</span>
+      <div class="ds-section-demo">
+        <Section label="Line enabled" reveal={false} last={true}>
+          <p class="t-body-20">Default section renders a top border with --border-subtle and a black eyebrow circle.</p>
+        </Section>
+        <div class="ds-divider"></div>
+        <Section label="Long label wrapping check for narrow rails" line={false} reveal={false} last={true}>
+          <p class="t-body-20 muted">Section with line=false used inside case study templates.</p>
+        </Section>
+      </div>
+    </div>
+
+    <div class="ds-comp-block">
+      <span class="ds-label t-note-16 muted">CSS-only patterns (not extracted to Astro components yet)</span>
+      <div class="ds-grid-2">
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">Links (.nav-links, .send)</span>
+          <div class="ds-links-demo">
+            <div class="nav-links t-body-20">
+              <a href="#ds-motion-demo">Work,</a>
+              <a href="#ds-motion-demo">About,</a>
+              <a href="mailto:hello@areksobczyk.com">Contact</a>
+            </div>
+            <span class="t-note-16 muted ds-mobile-hidden-note">.nav-links hidden below 800px by global.css</span>
+            <a href="mailto:hello@areksobczyk.com" class="send ds-send-static">Send me a message</a>
+          </div>
+        </div>
+        <div class="ds-comp-cell">
+          <span class="ds-cell-name t-note-16 muted">Chips (.tags, .tags-lg)</span>
+          <div class="ds-chips-demo">
+            <ul class="ds-tags ds-tags-lg">
+              <li class="t-display-40">designing in code</li>
+            </ul>
+            <ul class="ds-tags">
+              <li class="t-body-20">e-commerce</li>
+              <li class="t-body-20">AI-native design engineering process</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="07 Together" reveal={false} last={true}>
+    <div slot="fig">
+      <div class="section-head t-body-20">
+        <h2>Selected work</h2>
+        <span>(2016–2026)</span>
+      </div>
+      <div class="grid">
+        <Tile item={sampleWork} />
+        <Tile item={k2Bank} />
+      </div>
+      <div class="ds-together-copy">
+        <Section label="About" reveal={false} last={true}>
+          <h3 class="t-display-55 ds-balance ds-together-title">Two decades of design, from agency to product.</h3>
+          <p class="t-body-20">Currently, as a Senior UX/UI Designer at Move Closer, I design e-commerce solutions and custom software, working closely with clients and developers.</p>
+        </Section>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .ds-head {
+    padding: var(--space-48) 0 var(--space-40);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+  }
+  .ds-meta {
+    display: flex;
+    gap: var(--space-24);
+    flex-wrap: wrap;
+  }
+  .ds-group + .ds-group,
+  .ds-comp-block + .ds-comp-block {
+    margin-top: var(--space-48);
+  }
+  .ds-label {
+    display: block;
+    margin-bottom: var(--space-16);
+  }
+  .ds-intro-note {
+    margin-bottom: var(--space-24);
+  }
+  .ds-table {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .ds-row {
+    padding: var(--space-24) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .ds-sample {
+    overflow-wrap: anywhere;
+  }
+  .ds-readout {
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .ds-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .ds-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .ds-cell,
+  .ds-comp-cell {
+    padding: var(--space-24);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    min-width: 0;
+  }
+  .ds-swatch {
+    width: 100%;
+    height: 72px;
+    border-radius: var(--fig-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ds-swatch-border {
+    border: 1px solid var(--border-subtle);
+  }
+  .ds-swatch-line-wrap {
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-12);
+  }
+  .ds-hairline {
+    width: 100%;
+    height: 1px;
+  }
+  .ds-swatch-accent-wrap {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+  }
+  .ds-swatch-lime {
+    flex: 1;
+  }
+  .ds-dot-lime {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background: var(--accent-dot);
+    flex: 0 0 auto;
+  }
+  .ds-space-list {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .ds-space-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .ds-space-row code {
+    white-space: nowrap;
+  }
+  .ds-space-track {
+    overflow: hidden;
+  }
+  .ds-space-bar {
+    height: 12px;
+    background: var(--text-primary);
+  }
+  .ds-mobile-hidden-note {
+    display: none;
+  }
+  .ds-tag {
+    display: block;
+  }
+  .ds-hero-sample {
+    font-weight: 500;
+    font-size: 4.78vw;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+  }
+  .ds-balance {
+    text-wrap: balance;
+  }
+  .ds-send-static {
+    opacity: 1 !important;
+    margin-top: 0;
+  }
+  .ds-nums {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-24);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-24);
+  }
+  .ds-num-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-shape-box {
+    width: 88px;
+    height: 88px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+  }
+  .ds-nest-outer {
+    padding: var(--space-32);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--fig-radius);
+    background: var(--bg-page);
+  }
+  .ds-nest-inner {
+    height: 64px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--fig-radius);
+    background: var(--bg-page);
+  }
+  .ds-shadow-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+  .ds-shadow-box {
+    width: 144px;
+    height: 96px;
+    border-radius: var(--fig-radius);
+    background: var(--bg-page);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ds-badge-preview {
+    width: 144px;
+    height: 144px;
+    border-radius: var(--radius-full);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ds-motion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .ds-motion-tile {
+    appearance: none;
+    background: var(--bg-page);
+    border: 0;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: var(--space-24);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+  }
+  .ds-motion-stage {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .ds-m-nav {
+    position: relative;
+    display: inline-block;
+  }
+  .ds-m-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.09em;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ds-motion-tile.is-play .ds-m-nav::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .ds-m-send {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+  }
+  .ds-m-send::before,
+  .ds-m-send::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--text-primary);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ds-m-send::before {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+    transition-delay: 0.15s;
+  }
+  .ds-m-send::after {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition-delay: 0s;
+  }
+  .ds-motion-tile.is-play .ds-m-send::before {
+    transform: scaleX(0);
+    transition-delay: 0s;
+  }
+  .ds-motion-tile.is-play .ds-m-send::after {
+    transform: scaleX(1);
+    transition-delay: 0.15s;
+  }
+  .ds-m-reveal {
+    opacity: 0.25;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ds-motion-tile.is-play .ds-m-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .ds-m-badge {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-full);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.843);
+    transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .ds-motion-tile.is-play .ds-m-badge {
+    transform: scale(1);
+    transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .ds-m-burger,
+  .ds-burger-demo {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 34px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ds-m-burger span,
+  .ds-burger-demo span {
+    display: block;
+    width: 34px;
+    height: 2.5px;
+    background: var(--text-primary);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ds-motion-tile.is-play .ds-m-burger span:nth-child(1),
+  .ds-burger-demo.open span:nth-child(1) {
+    transform: translateY(4.25px) rotate(45deg);
+  }
+  .ds-motion-tile.is-play .ds-m-burger span:nth-child(2),
+  .ds-burger-demo.open span:nth-child(2) {
+    transform: translateY(-4.25px) rotate(-45deg);
+  }
+  .ds-mark-cell {
+    align-items: flex-start;
+  }
+  .ds-mark-stage {
+    height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .ds-mark-eyebrow {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    background: var(--text-primary);
+    display: block;
+  }
+  .ds-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+  .ds-cell-name {
+    display: block;
+  }
+  .ds-panel-wrap {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--fig-radius);
+    overflow: hidden;
+  }
+  .ds-section-demo {
+    border: 1px solid var(--border-subtle);
+    padding: var(--space-24);
+  }
+  .ds-divider {
+    border-top: 1px solid var(--border-subtle);
+    margin: var(--space-24) 0;
+  }
+  .ds-links-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+  }
+  .ds-chips-demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  .ds-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ds-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .ds-tags li::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background: var(--accent-dot);
+  }
+  .ds-tags-lg li {
+    gap: 12px;
+    padding: 10px 28px;
+  }
+  .ds-together-copy {
+    margin-top: var(--space-80);
+  }
+  .ds-together-title {
+    margin-bottom: var(--space-24);
+  }
+  @media (max-width: 800px) {
+    .ds-head {
+      padding: var(--space-32) 0 var(--space-24);
+    }
+    .ds-grid-4,
+    .ds-grid-3,
+    .ds-grid-2,
+    .ds-motion-grid,
+    .ds-tile-grid,
+    .ds-nums {
+      grid-template-columns: 1fr;
+    }
+    .ds-space-row {
+      grid-template-columns: 112px minmax(0, 1fr) 56px;
+      gap: var(--space-8);
+    }
+    .ds-mobile-hidden-note {
+      display: block;
+    }
+    .ds-hero-sample {
+      font-size: 7.6vw;
+      letter-spacing: -0.03em;
+    }
+    .ds-tags-lg li {
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: -0.02em;
+      gap: 8px;
+      padding: 6px 14px;
+    }
+    .ds-together-copy {
+      margin-top: var(--space-48);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function parseRgb(str) {
+      var m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (!m) return null;
+      return [Number(m[1]), Number(m[2]), Number(m[3])];
+    }
+
+    function toHex(rgb) {
+      if (!rgb) return 'unknown';
+      return '#' + rgb.map(function (v) {
+        return v.toString(16).padStart(2, '0').toUpperCase();
+      }).join('');
+    }
+
+    function luminance(rgb) {
+      var a = rgb.map(function (v) {
+        var c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+
+    function contrast(a, b) {
+      var l1 = luminance(a);
+      var l2 = luminance(b);
+      var hi = Math.max(l1, l2);
+      var lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    function updateFonts() {
+      var el = document.getElementById('dsFontStatus');
+      if (!el || !document.fonts) return;
+      var ok = document.fonts.check('500 20px Geist');
+      el.textContent = ok ? 'Geist: loaded' : 'Geist: fallback';
+    }
+
+    function measureAll() {
+      var vp = document.getElementById('dsViewport');
+      if (vp) vp.textContent = 'Viewport: ' + window.innerWidth + 'px';
+
+      document.querySelectorAll('[data-contrast-row]').forEach(function (row) {
+        var fgEl = row.querySelector('[data-fg]');
+        var out = row.querySelector('[data-contrast-out]');
+        if (!fgEl || !out) return;
+        var cs = getComputedStyle(fgEl);
+        var fg = parseRgb(cs.color);
+        var bg = parseRgb(cs.backgroundColor);
+        if (!fg || !bg) return;
+        var ratio = contrast(fg, bg);
+        var size = parseFloat(cs.fontSize);
+        var threshold = size >= 24 ? 3 : 4.5;
+        var status = ratio >= threshold ? 'PASS' : 'FAIL (< ' + threshold + ':1)';
+        out.textContent = toHex(fg) + ' on ' + toHex(bg) + ' · ' + ratio.toFixed(2) + ':1 · ' + status;
+      });
+
+      document.querySelectorAll('[data-swatch-bg]').forEach(function (el) {
+        var cell = el.closest('.ds-cell');
+        var out = cell && cell.querySelector('[data-swatch-out]');
+        if (!out) return;
+        var cs = getComputedStyle(el);
+        var bg = toHex(parseRgb(cs.backgroundColor));
+        var br = cs.borderTopWidth !== '0px' ? ' / border ' + toHex(parseRgb(cs.borderTopColor)) : '';
+        out.textContent = out.textContent.split(' · ')[0] + ' · ' + bg + br;
+      });
+
+      document.querySelectorAll('[data-space-row]').forEach(function (row) {
+        var bar = row.querySelector('.ds-space-bar');
+        var out = row.querySelector('[data-space-out]');
+        if (!bar || !out) return;
+        out.textContent = Math.round(parseFloat(getComputedStyle(bar).width)) + 'px';
+      });
+
+      document.querySelectorAll('[data-type-row]').forEach(function (row) {
+        var el = row.querySelector('[data-type-el]');
+        var out = row.querySelector('[data-type-out]');
+        if (!el || !out) return;
+        var cs = getComputedStyle(el);
+        var ls = cs.letterSpacing === 'normal' ? '0px' : parseFloat(cs.letterSpacing).toFixed(2) + 'px';
+        var fam = cs.fontFamily.split(',')[0].replace(/['"]/g, '');
+        out.textContent = fam + ' · ' + parseFloat(cs.fontSize).toFixed(1) + 'px / ' + parseFloat(cs.lineHeight).toFixed(1) + 'px · ' + ls + ' · w' + cs.fontWeight;
+      });
+
+      document.querySelectorAll('[data-radius-row]').forEach(function (row) {
+        var el = row.querySelector('[data-radius-el]');
+        var out = row.querySelector('[data-radius-out]');
+        if (!el || !out) return;
+        out.textContent = 'computed: ' + getComputedStyle(el).borderTopLeftRadius;
+      });
+    }
+
+    document.querySelectorAll('[data-motion-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.classList.toggle('is-play');
+      });
+    });
+
+    var burgerDemo = document.getElementById('dsBurgerDemo');
+    if (burgerDemo) {
+      burgerDemo.addEventListener('click', function () {
+        var open = burgerDemo.classList.toggle('open');
+        burgerDemo.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    measureAll();
+    updateFonts();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        updateFonts();
+        measureAll();
+      });
+    }
+    window.addEventListener('resize', measureAll);
+  })();
+</script>

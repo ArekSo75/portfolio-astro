@@ -248,3 +248,37 @@ if (finePointer && tileMedia.length) {
     media.addEventListener('pointerup', () => badge.classList.remove('is-down'));
   });
 }
+
+const clips = document.querySelectorAll('video[data-autoplay]');
+if (clips.length) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clipIo = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) { v.pause(); return; }
+      if (still) return;
+      if (v.preload === 'none') v.preload = 'auto';
+      v.play().catch(() => {});
+    });
+  }, { rootMargin: '200px 0px' });
+  clips.forEach((v) => {
+    if (still) { v.removeAttribute('autoplay'); v.pause(); }
+    clipIo.observe(v);
+  });
+}
+
+const plxCover = document.querySelector('[data-cover-plx]');
+if (plxCover && !CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let plxRaf = 0;
+  const plxTick = () => {
+    plxRaf = 0;
+    const vh = window.innerHeight;
+    const r = plxCover.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+    plxCover.style.setProperty('--plx-y', `${(p * 8).toFixed(2)}%`);
+  };
+  const plxQueue = () => { if (!plxRaf) plxRaf = requestAnimationFrame(plxTick); };
+  addEventListener('scroll', plxQueue, { passive: true });
+  addEventListener('resize', plxQueue);
+  plxTick();
+}

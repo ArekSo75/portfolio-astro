@@ -19,6 +19,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run ds:check
+
       - run: npm run build
 
       - run: npx netlify-cli deploy --dir=dist --prod

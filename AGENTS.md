@@ -9,7 +9,7 @@ Lekki, statyczny serwis portfolio na własnej domenie `areksobczyk.com` (darmowy
 
 ## Stan
 - ✅ Strona główna (`/`) i About (`/about`) gotowe
-- ✅ Case study = szablon sterowany danymi. Treść w `src/data/cases/<slug>.js`, układ w `src/pages/case-study/[slug].astro`. Gotowe: Ania Kruk, K2 Bank, woshwosh, Apaczka (komplet).
+- ✅ Case study = szablon sterowany danymi. Treść w `src/data/cases/<slug>.js`, układ w `src/pages/case-study/[slug].astro`. Gotowe: Ania Kruk, K2 Bank, woshwosh, Apaczka (tło `#454D5F` wypalone w obrazkach, poza jasnym `02.webp`, jak na stronie MC, 25.12.2026), Move Closer (20.12.2026, filmy MP4 w hero i sekcjach), Dr Irena Eris (22.12.2026, tło `#454D5F` wypalone w obrazkach).
 - ✅ Hosting + domena `areksobczyk.com` (Netlify, auto-deploy z push na `main`)
 - ⬜ Blog
 
@@ -71,9 +71,14 @@ iOS Safari mocno cache'uje : na telefonie testuj w karcie prywatnej.
 - Playwright używaj TYLKO do diagnozy/pomiaru (computed style, pozycje, czy reguła weszła), nie do własnych ocen wizualnych ani porównań bez prośby.
 - Mierz konkretne wartości (font-size, letter-spacing, odstępy), nie "na oko".
 
+## Wdrożenie
+- „push” = `git push origin main`, tylko na polecenie Arka. Push na `main` uruchamia GitHub Actions „Deploy to Netlify” (`.github/workflows/deploy.yml`: Node 24, `npm ci`, build, `netlify-cli deploy --prod`), strona wchodzi na `areksobczyk.com`.
+- Po pushu: `gh run list --limit 1`, potem `gh run watch <id> --exit-status`; na koniec sprawdzenie żywej strony (trasy odpowiadają, zmiana jest w odpowiedzi).
+- Zmiana paczek: strażnik przed pushem (`hooks/lock-przed-push.sh` w WORK) robi próbną instalację tą samą wersją npm co wdrożenie i zatrzymuje push, gdy `package-lock.json` nie przejdzie. Naprawa: `npx npm@<wersja z komunikatu> install --package-lock-only --ignore-scripts`, commit locka, push. Powód: 19.12.2026 lokalny npm 11.6 nie zapisał wpisów `@emnapi/*`, wdrożenie na npm 11.21 padło.
+
 ## Zasady pracy z Arkiem
 - **Zero komentarzy w kodzie** (decyzja Arka 26.11.2026, strona jest publiczna). Opis pól i reguł: `DESIGN.md`. Powód decyzji: `super-brain/3-Projects/portfolio/decisions/`. Commit i push z nowym komentarzem zatrzymuje hook.
 - Arek jest nietechniczny. Tłumacz po ludzku, bez żargonu. Krótko, listy.
 - Bez em-dash ("—") w odpowiedziach (reguła z głównego systemu).
 - **Arek mówi co zmienić, Ty zmieniasz.** Bez własnych analiz/audytów/porównań bez wyraźnej prośby.
-- Po większych zmianach: `npm run build` dla pewności że się kompiluje.
+- Po większych zmianach: `npm run ds:check` (tokeny, tracking w `em`, metadane komponentów i kompletność `/ds`) oraz `npm run build` dla pewności że się kompiluje.
